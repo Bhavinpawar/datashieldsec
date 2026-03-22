@@ -1,48 +1,88 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <title>About</title>
-  <link rel="stylesheet" href="/css/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
-<body>
+<body class="about-page">
 
-<div th:replace="header :: header"></div>
+<div th:replace="~{header :: header}"></div>
 
-<section class="section">
-  <h1>Why Choose Us</h1>
+<main class="about-layout">
+    <section class="about-hero">
+        <p class="about-hero__eyebrow">Our Advantage</p>
+        <h1 class="about-hero__title">Why Choose Us</h1>
+        <div class="about-hero__underline"></div>
+        <p class="about-hero__text">
+            We combine deep technical expertise with strategic insight to deliver
+            cybersecurity outcomes that matter.
+        </p>
+    </section>
 
-  <div class="grid">
-    <div class="card">Certified Experts</div>
-    <div class="card">Proven Methodology</div>
-    <div class="card">Support</div>
-  </div>
-</section>
+    <section class="about-advantages">
+        <article class="about-advantage">
+            <div class="about-advantage__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M12 12.2a2.7 2.7 0 1 0 0-5.4a2.7 2.7 0 0 0 0 5.4Zm-4.2 5.5c.5-2.05 2.18-3.3 4.2-3.3s3.7 1.25 4.2 3.3"/>
+                    <path d="M12 3.5l6 2V11c0 4.15-2.36 7.07-6 9.5c-3.64-2.43-6-5.35-6-9.5V5.5l6-2Z"/>
+                </svg>
+            </div>
+            <h2 class="about-advantage__title">Certified Experts</h2>
+            <p class="about-advantage__text">
+                Industry-certified professionals with 10+ years of hands-on DLP and
+                security experience across diverse enterprise environments.
+            </p>
+        </article>
+
+        <article class="about-advantage">
+            <div class="about-advantage__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M13.5 3.75L6.75 13h4l-.25 7.25L17.25 11h-4l.25-7.25Z"/>
+                </svg>
+            </div>
+            <h2 class="about-advantage__title">Proven Methodology</h2>
+            <p class="about-advantage__text">
+                Battle-tested frameworks for DLP deployment, migration, and compliance
+                that minimize risk and accelerate time to value.
+            </p>
+        </article>
+
+        <article class="about-advantage">
+            <div class="about-advantage__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M8.25 10.25V8.5a3.75 3.75 0 1 1 7.5 0v1.75"/>
+                    <path d="M7 10.25h10A1.5 1.5 0 0 1 18.5 11.75v6A1.5 1.5 0 0 1 17 19.25H7a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 7 10.25Z"/>
+                </svg>
+            </div>
+            <h2 class="about-advantage__title">End-to-End Support</h2>
+            <p class="about-advantage__text">
+                From assessment to implementation, training, and post-go-live support,
+                we're your long-term security partner.
+            </p>
+        </article>
+    </section>
+
+    <div class="about-divider"></div>
+
+    <section class="about-technologies">
+        <p class="about-technologies__label">Trusted Technologies</p>
+        <div class="about-technologies__list">
+            <span>Symantec DLP</span>
+            <span>Microsoft Purview</span>
+            <span>Netskope CASB</span>
+            <span>McAfee DLP</span>
+            <span>Forcepoint</span>
+            <span>Microsoft Defender</span>
+        </div>
+    </section>
+</main>
+
+<a th:href="@{/contact}" class="section-scroll-cue section-scroll-cue--standalone" aria-label="Go to contact">
+    <span></span>
+</a>
 
 <script src="/js/script.js"></script>
 </body>
 </html>
----------------
-<!--<body>-->
-
-<!--<div th:replace="header :: header"></div>-->
-
-<!--<section class="section">-->
-<!--  <h1>Why Choose Us</h1>-->
-
-<!--  <div class="grid">-->
-<!--    <div class="card">Certified Experts</div>-->
-<!--    <div class="card">Proven Methodology</div>-->
-<!--    <div class="card">Support</div>-->
-<!--  </div>-->
-<!--</section>-->
-
-<!--&lt;!&ndash; ✅ ADD FOOTER HERE &ndash;&gt;-->
-<!--<div th:replace="footer :: footer"></div>-->
-
-<!--<script src="/js/script.js"></script>-->
-<!--</body>-->
-
-
-----
-
-

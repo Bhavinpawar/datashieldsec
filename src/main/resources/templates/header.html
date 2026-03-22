@@ -1,83 +1,21 @@
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<body>-->
-
-<!--<div th:fragment="header">-->
-<!--    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">-->
-<!--        <div class="container">-->
-
-<!--            <a class="navbar-brand" href="/">DataShieldSec 🔐</a>-->
-
-<!--            <div class="d-flex gap-4">-->
-<!--                <a class="nav-link text-white" href="/">Home</a>-->
-<!--                <a class="nav-link text-white" href="/services">Services</a>-->
-<!--                <a class="nav-link text-white" href="/contact">Contact</a>-->
-<!--            </div>-->
-
-<!--        </div>-->
-<!--    </nav>-->
-<!--</div>-->
-
-<!--</body>-->
-<!--</html>-->
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<body>-->
-
-<!--<div th:fragment="header">-->
-
-<!--    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">-->
-<!--        <div class="container">-->
-
-<!--            &lt;!&ndash; Logo &ndash;&gt;-->
-<!--            <a class="navbar-brand fw-bold" href="/">-->
-<!--                🔐 DataShieldSec-->
-<!--            </a>-->
-
-<!--            &lt;!&ndash; Menu &ndash;&gt;-->
-<!--            <div class="d-flex gap-4">-->
-<!--                <a class="nav-link text-white" href="/">Home</a>-->
-<!--                <a class="nav-link text-white" href="/services">Services</a>-->
-<!--                <a class="nav-link text-white" href="/contact">Contact</a>-->
-<!--            </div>-->
-
-<!--        </div>-->
-<!--    </nav>-->
-
-<!--</div>-->
-
-<!--</body>-->
-<!--</html>-->
-
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<body>
-
 <div th:fragment="header">
-    <div class="navbar">
-        <h3>CYBERSHIELD</h3>
+    <header class="site-header">
+        <a th:href="@{/}" class="brand-mark" aria-label="DataShieldSec Consulting Home">
+            <span class="brand-mark__icon"></span>
+            <span class="brand-mark__text">
+                <strong>DATASHIELDSEC</strong>
+                <span>CONSULTING</span>
+            </span>
+        </a>
 
-        <div>
-<!--            <a href="/">Home</a>-->
-<!--            <a href="/services">Services</a>-->
-<!--            <a href="/expertise">Expertise</a>-->
-<!--            <a href="/about">About</a>-->
-<!--            <a href="/contact">Contact</a>-->
-            <a th:href="@{/}">Home</a>
-            <a th:href="@{/services}">Services</a>
-            <a th:href="@{/expertise}">expertise</a>
-            <a th:href="@{/about}">about</a>
-            <a th:href="@{/contact}">Contact Us</a>
-<!--            <a th:href="@{/contact}" class="btn">Request Consultation</a>-->
-            <a href="/contact" class="btn">Request Consultation</a>
+        <nav class="site-nav" aria-label="Primary Navigation">
+            <a th:href="@{/#home}" data-nav-link="/" data-home-section="home">Home</a>
+            <a th:href="@{/#services}" data-nav-link="/services" data-home-section="services">Services</a>
+            <a th:href="@{/#expertise}" data-nav-link="/expertise" data-home-section="expertise">Expertise</a>
+            <a th:href="@{/#about}" data-nav-link="/about" data-home-section="about">About</a>
+            <a th:href="@{/#contact}" data-nav-link="/contact" data-home-section="contact">Contact</a>
+        </nav>
 
-
-        </div>
-
-<!--        <a href="/contact" class="btn">Request Consultation</a>-->
-    </div>
+        <a th:href="@{/#contact}" class="btn btn-primary site-header__cta" data-home-section="contact">Request Consultation</a>
+    </header>
 </div>
-
-</body>
-</html>

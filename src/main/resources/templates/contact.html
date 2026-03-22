@@ -1,728 +1,162 @@
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>About</title>-->
-<!--    <link rel="stylesheet" href="/css/styles.css">-->
-<!--</head>-->
-<!--<body>-->
-
-<!--<div th:replace="header :: header"></div>-->
-
-<!--<section class="section">-->
-<!--    <h1>Why Choose Us</h1>-->
-
-<!--    <div class="grid">-->
-<!--        <div class="card">Certified Experts</div>-->
-<!--        <div class="card">Proven Methodology</div>-->
-<!--        <div class="card">Support</div>-->
-<!--    </div>-->
-<!--</section>-->
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Contact</title>-->
-<!--    <link rel="stylesheet" href="/css/styles.css">-->
-
-<!--    <style>-->
-<!--        /* New styles (safe addition) */-->
-<!--        .contact-center {-->
-<!--            text-align: center;-->
-<!--            margin-top: 10px;-->
-<!--        }-->
-
-<!--        .contact-center h1 {-->
-<!--            font-size: 42px; /* Increased font */-->
-<!--            margin-bottom: 5px;-->
-<!--        }-->
-
-<!--        .contact-center .subtitle {-->
-<!--            font-size: 20px;-->
-<!--            font-weight: 500;-->
-<!--            margin-bottom: 10px;-->
-<!--        }-->
-
-<!--        .contact-center .description {-->
-<!--            font-size: 16px;-->
-<!--            color: #87CEFA; /* Light sky blue */-->
-<!--            margin-bottom: 30px;-->
-<!--        }-->
-
-<!--        .reach-out {-->
-<!--            text-align: center;-->
-<!--            margin-top: 40px;-->
-<!--        }-->
-
-<!--        .reach-out h2 {-->
-<!--            font-size: 28px;-->
-<!--            margin-bottom: 10px;-->
-<!--        }-->
-
-<!--        .reach-out p {-->
-<!--            margin-bottom: 20px;-->
-<!--        }-->
-
-<!--        .contact-info {-->
-<!--            display: flex;-->
-<!--            flex-direction: column;-->
-<!--            gap: 10px;-->
-<!--            align-items: center;-->
-<!--        }-->
-
-<!--        .contact-item {-->
-<!--            font-size: 16px;-->
-<!--        }-->
-<!--    </style>-->
-<!--</head>-->
-<!--<body>-->
-
-<!--margin: 0;-->
-<!--}-->
-
-<!--.section {-->
-<!--min-height: 80vh;  /* makes content nicely centered on screen */-->
-<!--display: flex;-->
-<!--flex-direction: column;-->
-<!--justify-content: center;-->
-
-<!--<div th:replace="header :: header"></div>-->
-
-
-<!--&lt;!&ndash; New Contact Section &ndash;&gt;-->
-<!--<section class="section">-->
-
-<!--    <div class="contact-center">-->
-<!--        <div class="subtitle">GET IN TOUCH</div>-->
-
-<!--        <h1>CONTACT US</h1>-->
-
-<!--        <div class="description">-->
-<!--            Ready to strengthen your cybersecurity posture? Let's discuss your requirements.-->
-<!--        </div>-->
-<!--    </div>-->
-
-<!--    <div class="reach-out">-->
-<!--        <h2>REACH OUT</h2>-->
-<!--        <p>-->
-<!--            Our team of certified security professionals is ready to assist you with your cybersecurity needs.-->
-<!--        </p>-->
-
-<!--        <div class="contact-info">-->
-<!--            <div class="contact-item">📧 Email: Bansaridarji93@gmail.com</div>-->
-<!--            <div class="contact-item">📞 Phone: +91-6359601149</div>-->
-<!--            <div class="contact-item">📍 OFFICE: Available Globally - Remote & On-Site</div>-->
-<!--        </div>-->
-<!--    </div>-->
-
-<!--</section>-->
-
-<!--<script src="/js/script.js"></script>-->
-<!--</body>-->
-<!--</html>-->
-
-
-<!--<script src="/js/script.js"></script>-->
-<!--</body>-->
-<!--</html>-->
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Contact</title>-->
-<!--    <link rel="stylesheet" href="/css/styles.css">-->
-
-<!--    <style>-->
-<!--        body {-->
-<!--            margin: 0;-->
-<!--        }-->
-
-<!--        .section {-->
-<!--            padding: 20px;-->
-<!--        }-->
-
-<!--        /* Top Center Content */-->
-<!--        .contact-center {-->
-<!--            text-align: center;-->
-<!--            margin-bottom: 30px;-->
-<!--            width: 100%;-->
-<!--        }-->
-
-<!--        .contact-center h1 {-->
-<!--            font-size: 42px;-->
-<!--            margin-bottom: 5px;-->
-<!--            width: 100%;-->
-<!--            word-break: normal;-->
-<!--        }-->
-
-<!--        .contact-center .subtitle {-->
-<!--            font-size: 20px;-->
-<!--            font-weight: 500;-->
-<!--            margin-bottom: 10px;-->
-<!--        }-->
-
-<!--        .contact-center .description {-->
-<!--            font-size: 16px;-->
-<!--            color: #87CEFA;-->
-<!--        }-->
-
-<!--        /* Two Column Layout */-->
-<!--        .contact-container {-->
-<!--            display: flex;-->
-<!--            gap: 40px;-->
-<!--            justify-content: center;-->
-<!--            align-items: flex-start;-->
-<!--            flex-wrap: wrap;-->
-<!--            width: 100%;-->
-<!--            mergin-to: 50px;-->
-<!--        }-->
-
-<!--        /* Left Side */-->
-<!--        .reach-out {-->
-<!--            flex: 1;-->
-<!--            max-width: 400px;-->
-<!--        }-->
-
-<!--        .reach-out h2 {-->
-<!--            font-size: 26px;-->
-<!--            margin-bottom: 10px;-->
-<!--        }-->
-
-<!--        .reach-out p {-->
-<!--            margin-bottom: 20px;-->
-<!--        }-->
-
-<!--        .contact-info {-->
-<!--            display: flex;-->
-<!--            flex-direction: column;-->
-<!--            gap: 10px;-->
-<!--        }-->
-
-<!--        .contact-item {-->
-<!--            font-size: 15px;-->
-<!--        }-->
-
-<!--        /* Right Side Form */-->
-<!--        .contact-form-box {-->
-<!--            flex: 1;-->
-<!--            max-width: 400px;-->
-<!--            padding: 20px;-->
-<!--            border: 2px solid #ccc;-->
-<!--            border-radius: 10px;-->
-<!--            background-color: #f9f9f9;-->
-<!--        }-->
-
-<!--        .contact-form-box h3 {-->
-<!--            text-align: center;-->
-<!--            margin-bottom: 15px;-->
-<!--        }-->
-
-<!--        .contact-form-box input,-->
-<!--        .contact-form-box textarea {-->
-<!--            width: 100%;-->
-<!--            padding: 10px;-->
-<!--            margin-bottom: 12px;-->
-<!--            border: 1px solid #ccc;-->
-<!--            border-radius: 5px;-->
-<!--            font-size: 14px;-->
-<!--        }-->
-
-<!--        .contact-form-box textarea {-->
-<!--            height: 100px;-->
-<!--            resize: none;-->
-<!--        }-->
-
-<!--        .contact-form-box button {-->
-<!--            width: 100%;-->
-<!--            padding: 10px;-->
-<!--            background-color: #007BFF;-->
-<!--            color: white;-->
-<!--            border: none;-->
-<!--            border-radius: 5px;-->
-<!--            font-size: 16px;-->
-<!--            cursor: pointer;-->
-<!--        }-->
-
-<!--        .contact-form-box button:hover {-->
-<!--            background-color: #0056b3;-->
-<!--        }-->
-<!--    </style>-->
-<!--</head>-->
-<!--<body>-->
-
-<!--<div th:replace="header :: header"></div>-->
-
-<!--<section class="section">-->
-
-<!--    &lt;!&ndash; Center Top &ndash;&gt;-->
-<!--    <div class="contact-center">-->
-<!--        <div class="subtitle">GET IN TOUCH</div>-->
-<!--        <h1>CONTACT US</h1>-->
-<!--        <div class="description">-->
-<!--            Ready to strengthen your cybersecurity posture? Let's discuss your requirements.-->
-<!--        </div>-->
-<!--    </div>-->
-
-<!--    &lt;!&ndash; Two Column Section &ndash;&gt;-->
-<!--    <div class="contact-container">-->
-
-<!--        &lt;!&ndash; Left Side &ndash;&gt;-->
-<!--        <div class="reach-out">-->
-<!--            <h2>REACH OUT</h2>-->
-<!--            <p>-->
-<!--                Our team of certified security professionals is ready to assist you with your cybersecurity needs.-->
-<!--            </p>-->
-
-<!--            <div class="contact-info">-->
-<!--                <div class="contact-item">📧 Email: Bansaridarji93@gmail.com</div>-->
-<!--                <div class="contact-item">📞 Phone: +91-6359601149</div>-->
-<!--                <div class="contact-item">📍 OFFICE: Available Globally - Remote & On-Site</div>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--                &lt;!&ndash; Right Side Form &ndash;&gt;-->
-<!--        <div class="contact-form-box">-->
-<!--            <h3>Send Message</h3>-->
-
-<!--            <form action="#" method="post">-->
-<!--                <input type="text" name="fullname" placeholder="Full Name" required>-->
-<!--                <input type="email" name="email" placeholder="Email Address" required>-->
-<!--                <input type="text" name="company" placeholder="Company Name">-->
-<!--                <textarea name="message" placeholder="Your Message" required></textarea>-->
-<!--                <button type="submit">SEND MESSAGE</button>-->
-<!--            </form>-->
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--</section>-->
-
-<!--<script src="/js/script.js"></script>-->
-<!--</body>-->
-<!--</html>-->
-
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Contact</title>-->
-<!--    <link rel="stylesheet" href="/css/styles.css">-->
-<!--</head>-->
-<!--<body>-->
-
-<!--&lt;!&ndash; NAVBAR (keep same as your other pages) &ndash;&gt;-->
-<!--<div class="navbar">-->
-<!--    <h3>CYBERSHIELD CONSULTING</h3>-->
-
-<!--    <div>-->
-<!--        <a href="/">Home</a>-->
-<!--        <a href="/services">Services</a>-->
-<!--        <a href="/expertise">Expertise</a>-->
-<!--        <a href="/about">About</a>-->
-<!--        <a href="/contact" style="color:#00e5ff;">Contact</a>-->
-<!--    </div>-->
-
-<!--    <a href="/contact" class="btn">Request Consultation</a>-->
-<!--</div>-->
-
-<!--&lt;!&ndash; CONTACT SECTION &ndash;&gt;-->
-<!--<section class="contact-section">-->
-
-<!--    <div class="contact-header">-->
-<!--        <p class="sub-title">GET IN TOUCH</p>-->
-<!--        <h1>CONTACT US</h1>-->
-<!--        <p class="desc">-->
-<!--            Ready to strengthen your cybersecurity posture? Let's discuss your requirements.-->
-<!--        </p>-->
-<!--    </div>-->
-
-<!--    <div class="contact-container">-->
-
-<!--        &lt;!&ndash; LEFT SIDE &ndash;&gt;-->
-<!--        <div class="contact-left">-->
-<!--            <h3>REACH OUT</h3>-->
-<!--            <p>-->
-<!--                Our team of certified security professionals is ready to assist you with your cybersecurity needs.-->
-<!--            </p>-->
-
-<!--            <div class="contact-box">-->
-<!--                <p><strong>EMAIL</strong></p>-->
-<!--                <p>info@cybershieldconsulting.com</p>-->
-<!--            </div>-->
-
-<!--            <div class="contact-box">-->
-<!--                <p><strong>PHONE</strong></p>-->
-<!--                <p>+1 (800) CYBER-SH</p>-->
-<!--            </div>-->
-
-<!--            <div class="contact-box">-->
-<!--                <p><strong>OFFICE</strong></p>-->
-<!--                <p>Available Globally - Remote & On-Site</p>-->
-<!--            </div>-->
-
-<!--            <div class="availability">-->
-<!--                <p>● AVAILABLE NOW</p>-->
-<!--                <small>Typically respond within 2-4 business hours</small>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; RIGHT SIDE (FORM) &ndash;&gt;-->
-<!--        <div class="contact-right">-->
-<!--            <form>-->
-<!--                <div class="form-row">-->
-<!--                    <input type="text" placeholder="Full Name *">-->
-<!--                    <input type="email" placeholder="Email Address *">-->
-<!--                </div>-->
-
-<!--                <input type="text" placeholder="Company Name">-->
-
-<!--                <textarea rows="5" placeholder="Describe your cybersecurity needs..."></textarea>-->
-
-<!--                <button type="submit">SEND MESSAGE</button>-->
-<!--            </form>-->
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--</section>-->
-
-<!--<script src="/js/script.js"></script>-->
-<!--</body>-->
-<!--</html>-->
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Contact</title>-->
-<!--    <link rel="stylesheet" href="/css/styles.css">-->
-<!--</head>-->
-<!--<body>-->
-
-<!--<div th:replace="header :: header"></div>-->
-
-<!--&lt;!&ndash; CONTACT SECTION &ndash;&gt;-->
-<!--<section class="contact-section">-->
-
-<!--    &lt;!&ndash; CENTER TITLE &ndash;&gt;-->
-<!--    <div class="contact-header">-->
-<!--        <p class="sub-title">GET IN TOUCH</p>-->
-<!--        <h1>CONTACT US</h1>-->
-<!--        <p class="desc">Ready to strengthen your cybersecurity posture? Let’s discuss your requirements.</p>-->
-<!--    </div>-->
-
-<!--    &lt;!&ndash; 2 COLUMN LAYOUT &ndash;&gt;-->
-<!--    <div class="contact-container">-->
-
-<!--        &lt;!&ndash; LEFT SIDE &ndash;&gt;-->
-<!--        <div class="contact-left">-->
-<!--            <h3>REACH OUT</h3>-->
-<!--            <p>Our team of certified security professionals is ready to assist you with your cybersecurity needs.</p>-->
-
-<!--            <div class="contact-box">-->
-<!--                <strong>EMAIL</strong><br>-->
-<!--                info@cybershieldconsulting.com-->
-<!--            </div>-->
-
-<!--            <div class="contact-box">-->
-<!--                <strong>PHONE</strong><br>-->
-<!--                +1 (800) CYBER-SH-->
-<!--            </div>-->
-
-<!--            <div class="contact-box">-->
-<!--                <strong>OFFICE</strong><br>-->
-<!--                Available Globally - Remote & On-Site-->
-<!--            </div>-->
-
-<!--            <div class="availability">-->
-<!--                ● AVAILABLE NOW <br>-->
-<!--                <small>Typically respond within 2-4 business hours</small>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; RIGHT SIDE FORM &ndash;&gt;-->
-<!--        <div class="contact-right">-->
-<!--            <form>-->
-
-<!--                <div class="form-row">-->
-<!--                    <input type="text" placeholder="Full Name *">-->
-<!--                    <input type="email" placeholder="Email Address *">-->
-<!--                </div>-->
-
-<!--                <input type="text" placeholder="Company Name">-->
-
-<!--                <textarea rows="5" placeholder="Describe your cybersecurity needs..."></textarea>-->
-
-<!--                <button type="submit">SEND MESSAGE</button>-->
-
-<!--            </form>-->
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--</section>-->
-
-<!--&lt;!&ndash; FOOTER &ndash;&gt;-->
-<!--<footer class="footer">-->
-
-<!--    <div class="footer-container">-->
-
-<!--        &lt;!&ndash; LEFT &ndash;&gt;-->
-<!--        <div class="footer-col">-->
-<!--            <h3>CYBERSHIELD CONSULTING</h3>-->
-<!--            <p>Protecting your digital assets with expert cybersecurity consulting, DLP solutions, and compliance services.</p>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; CENTER &ndash;&gt;-->
-<!--        <div class="footer-col">-->
-<!--            <h4>QUICK LINKS</h4>-->
-<!--            <a href="/">Home</a>-->
-<!--            <a href="/services">Services</a>-->
-<!--            <a href="/expertise">Expertise</a>-->
-<!--            <a href="/about">About</a>-->
-<!--            <a href="/contact">Contact</a>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; RIGHT &ndash;&gt;-->
-<!--        <div class="footer-col">-->
-<!--            <h4>CONTACT</h4>-->
-<!--            <p>Email: info@cybershieldconsulting.com</p>-->
-<!--            <p>Services: DLP • CASB • Purview • Testing</p>-->
-<!--            <p>24/7 Security Support</p>-->
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--    <div class="footer-bottom">-->
-<!--        © 2026 CyberShield Consulting. All rights reserved.-->
-<!--    </div>-->
-
-<!--</footer>-->
-
-<!--<script src="/js/script.js"></script>-->
-<!--</body>-->
-<!--</html>-->
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Contact</title>-->
-<!--    <link rel="stylesheet" href="/css/styles.css">-->
-<!--</head>-->
-<!--<body>-->
-
-<!--<div th:replace="header :: header"></div>-->
-
-<!--<section class="section">-->
-
-<!--    &lt;!&ndash; HEADER &ndash;&gt;-->
-<!--    <div class="contact-header">-->
-<!--        <p class="sub-title">GET IN TOUCH</p>-->
-<!--        <h1>CONTACT US</h1>-->
-<!--        <p class="desc">Ready to strengthen your cybersecurity posture? Let’s discuss your requirements.</p>-->
-<!--    </div>-->
-
-<!--    &lt;!&ndash; MAIN GRID &ndash;&gt;-->
-<!--    <div class="contact-main">-->
-
-<!--        &lt;!&ndash; LEFT &ndash;&gt;-->
-<!--        <div class="contact-left">-->
-<!--            <h3>REACH OUT</h3>-->
-<!--            <p>Our team of certified security professionals is ready to assist you with your cybersecurity needs.</p>-->
-
-<!--            <div class="info-box">-->
-<!--                <span>📧</span>-->
-<!--                <div>-->
-<!--                    <small>EMAIL</small>-->
-<!--                    <p>info@cybershieldconsulting.com</p>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            <div class="info-box">-->
-<!--                <span>📞</span>-->
-<!--                <div>-->
-<!--                    <small>PHONE</small>-->
-<!--                    <p>+1 (800) CYBER-SH</p>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            <div class="info-box">-->
-<!--                <span>📍</span>-->
-<!--                <div>-->
-<!--                    <small>OFFICE</small>-->
-<!--                    <p>Available Globally - Remote & On-Site</p>-->
-<!--                </div>-->
-<!--            </div>-->
-
-<!--            <div class="availability-box">-->
-<!--                ● AVAILABLE NOW <br>-->
-<!--                <small>Typically respond within 2-4 business hours</small>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; RIGHT &ndash;&gt;-->
-<!--        <div class="contact-right">-->
-<!--            <form>-->
-
-<!--                <div class="form-row">-->
-<!--                    <input type="text" placeholder="Full Name *">-->
-<!--                    <input type="email" placeholder="Email Address *">-->
-<!--                </div>-->
-
-<!--                <input type="text" placeholder="Company Name">-->
-
-<!--                <textarea rows="5" placeholder="Describe your cybersecurity needs..."></textarea>-->
-
-<!--                <button type="submit">SEND MESSAGE</button>-->
-
-<!--            </form>-->
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--</section>-->
-
-<!--&lt;!&ndash; FOOTER &ndash;&gt;-->
-<!--<footer class="footer">-->
-<!--    <div class="footer-container">-->
-
-<!--        <div class="footer-col">-->
-<!--            <h3>CYBERSHIELD</h3>-->
-<!--            <p>Protecting your digital assets with expert cybersecurity consulting, DLP solutions, and compliance services.</p>-->
-<!--        </div>-->
-
-<!--        <div class="footer-col">-->
-<!--            <h4>QUICK LINKS</h4>-->
-<!--            <a href="/">Home</a>-->
-<!--            <a href="/services">Services</a>-->
-<!--            <a href="/expertise">Expertise</a>-->
-<!--            <a href="/about">About</a>-->
-<!--            <a href="/contact">Contact</a>-->
-<!--        </div>-->
-
-<!--        <div class="footer-col">-->
-<!--            <h4>CONTACT</h4>-->
-<!--            <p>Email: info@cybershieldconsulting.com</p>-->
-<!--            <p>Services: DLP • CASB • Purview • Testing</p>-->
-<!--            <p>24/7 Security Support</p>-->
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--    <div class="footer-bottom">-->
-<!--        © 2026 CyberShield Consulting. All rights reserved.-->
-<!--    </div>-->
-<!--</footer>-->
-
-<!--</body>-->
-<!--</html>-->
-
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact</title>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
-<body>
+<body class="contact-page">
 
-<div th:replace="header :: header"></div>
+<div th:replace="~{header :: header}"></div>
 
-<!--<section class="section">-->
-<section class="section" style="min-height:auto;">
-
-    <!-- TOP CENTER TEXT -->
-    <div style="text-align:center; margin-bottom:50px;">
-        <p style="color:#00e5ff; letter-spacing:2px; font-size:12px;">GET IN TOUCH</p>
-        <h1 style="font-size:36px;">CONTACT US</h1>
-        <p style="color:#aaa; font-size:14px;">
-            Ready to strengthen your cybersecurity posture? Let’s discuss your requirements.
+<main class="contact-layout">
+    <section class="contact-hero">
+        <p class="contact-hero__eyebrow">Get In Touch</p>
+        <h1 class="contact-hero__title">Contact Us</h1>
+        <div class="contact-hero__underline"></div>
+        <p class="contact-hero__text">
+            Ready to strengthen your cybersecurity posture? Let's discuss your requirements.
         </p>
-    </div>
+    </section>
 
-    <!-- MAIN 2 COLUMN LAYOUT -->
-    <div style="display:flex; gap:40px; align-items:flex-start;">
-
-        <!-- LEFT SIDE -->
-        <div style="width:40%;">
-            <h3>REACH OUT</h3>
-            <p style="color:#aaa; font-size:14px;">
-                Our team of certified security professionals is ready to assist you.
+    <section class="contact-main-panel">
+        <aside class="contact-sidebar">
+            <h2 class="contact-sidebar__title">Reach Out</h2>
+            <p class="contact-sidebar__text">
+                Our team of certified security professionals is ready to assist you with
+                your cybersecurity needs.
             </p>
 
-            <div style="border:1px solid #00e5ff33; padding:10px; margin:10px 0;">
-                <b>Email</b><br>
-                info@cybershieldconsulting.com
-            </div>
-
-            <div style="border:1px solid #00e5ff33; padding:10px; margin:10px 0;">
-                <b>Phone</b><br>
-                +1 (800) CYBER-SH
-            </div>
-
-            <div style="border:1px solid #00e5ff33; padding:10px; margin:10px 0;">
-                <b>Office</b><br>
-                Available Globally - Remote & On-Site
-            </div>
-
-            <div style="border:1px solid #00e5ff33; padding:10px; margin-top:20px; color:#00e5ff;">
-                ● Available Now<br>
-                <small style="color:#aaa;">Typically respond within 2-4 business hours</small>
-            </div>
-        </div>
-
-        <!-- RIGHT SIDE (FORM) -->
-        <div style="width:50%;">
-            <div style="border:1px solid #00e5ff33; padding:20px; border-radius:8px;">
-
-                <div style="display:flex; gap:10px;">
-                    <input type="text" placeholder="Full Name *">
-                    <input type="email" placeholder="Email Address *">
+            <div class="contact-info-list">
+                <div class="contact-info-item">
+                    <div class="contact-info-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                            <path d="M4.75 7.75A1.75 1.75 0 0 1 6.5 6h11A1.75 1.75 0 0 1 19.25 7.75v8.5A1.75 1.75 0 0 1 17.5 18h-11a1.75 1.75 0 0 1-1.75-1.75v-8.5Z"/>
+                            <path d="m6 8l6 4l6-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span>Email</span>
+                        <strong>info@datashieldsecconsulting.com</strong>
+                    </div>
                 </div>
 
-                <input type="text" placeholder="Company Name">
+                <div class="contact-info-item">
+                    <div class="contact-info-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                            <path d="M7.7 4.75h2.15l1 3.05l-1.45 1.45a13.1 13.1 0 0 0 5.35 5.35l1.45-1.45l3.05 1v2.15A1.75 1.75 0 0 1 17.5 18C10.6 18 5 12.4 5 5.5A1.75 1.75 0 0 1 6.75 3.75Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span>Phone</span>
+                        <strong>+1 (800) CYBER-SH</strong>
+                    </div>
+                </div>
 
-                <textarea rows="5" placeholder="Describe your cybersecurity needs..."></textarea>
-
-                <button style="background:linear-gradient(90deg,#00e5ff,#00bcd4);">
-                    SEND MESSAGE
-                </button>
-
+                <div class="contact-info-item">
+                    <div class="contact-info-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation">
+                            <path d="M12 20c4-3.75 6-6.83 6-9.5a6 6 0 1 0-12 0c0 2.67 2 5.75 6 9.5Z"/>
+                            <path d="M12 12.25a1.75 1.75 0 1 0 0-3.5a1.75 1.75 0 0 0 0 3.5Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span>Office</span>
+                        <strong>Available Globally - Remote &amp; On-Site</strong>
+                    </div>
+                </div>
             </div>
-        </div>
 
-    </div>
+            <div class="contact-availability">
+                <strong>Available Now</strong>
+                <span>Typically respond within 2-4 business hours</span>
+            </div>
+        </aside>
 
-</section>
+        <section class="contact-form-card">
+            <form class="contact-form-card__form">
+                <div class="contact-form-card__row">
+                    <label>
+                        <span>Full Name *</span>
+                        <input type="text" name="fullName" autocomplete="name" placeholder="John Smith">
+                    </label>
+                    <label>
+                        <span>Email Address *</span>
+                        <input type="email" name="email" autocomplete="email" placeholder="john@company.com">
+                    </label>
+                </div>
 
-<!-- FOOTER -->
-<div style="border-top:1px solid #00e5ff22; padding:40px 50px; margin-top:50px;">
+                <label>
+                    <span>Company Name</span>
+                    <input type="text" name="company" autocomplete="organization" placeholder="Acme Corporation">
+                </label>
 
-    <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+                <label>
+                    <span>Message *</span>
+                    <textarea rows="5" name="message" placeholder="Describe your cybersecurity needs..."></textarea>
+                </label>
 
-        <div>
-            <h3 style="color:#00e5ff;">CYBERSHIELD</h3>
-            <p style="color:#aaa; font-size:14px;">
-                Protecting your digital assets with expert cybersecurity consulting.
+                <button type="button" class="btn btn-primary contact-form-card__submit">Send Message</button>
+            </form>
+        </section>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer__content">
+        <section class="site-footer__brand">
+            <a th:href="@{/}" class="brand-mark brand-mark--footer" aria-label="DataShieldSec Consulting Home">
+                <span class="brand-mark__icon"></span>
+                <span class="brand-mark__text">
+                    <strong>DATASHIELDSEC</strong>
+                    <span>CONSULTING</span>
+                </span>
+            </a>
+
+            <p>
+                Protecting your digital assets with expert cybersecurity consulting,
+                DLP solutions, and compliance services.
             </p>
-        </div>
 
-        <div>
-            <h4>Quick Links</h4>
-            <p><a href="/" style="color:#ccc;">Home</a></p>
-            <p><a href="/services" style="color:#ccc;">Services</a></p>
-            <p><a href="/expertise" style="color:#ccc;">Expertise</a></p>
-            <p><a href="/about" style="color:#ccc;">About</a></p>
-        </div>
+            <div class="site-footer__socials" aria-label="Social links">
+                <a href="#" aria-label="Twitter">
+                    <svg viewBox="0 0 24 24" role="presentation"><path d="M18.9 7.15c.78-.05 1.53-.3 2.18-.72c-.28.83-.87 1.54-1.63 1.99c.01.17.01.34.01.51c0 5.18-3.94 11.16-11.16 11.16c-2.22 0-4.28-.65-6.02-1.77c.31.04.63.05.95.05c1.84 0 3.53-.63 4.87-1.68a3.94 3.94 0 0 1-3.68-2.73c.25.04.5.06.77.06c.37 0 .73-.05 1.07-.14a3.94 3.94 0 0 1-3.16-3.86v-.05c.53.29 1.14.46 1.79.48a3.94 3.94 0 0 1-1.22-5.25a11.17 11.17 0 0 0 8.11 4.11a3.94 3.94 0 0 1 6.71-3.59a7.82 7.82 0 0 0 2.5-.96a3.93 3.93 0 0 1-1.73 2.18Z"/></svg>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" role="presentation"><path d="M6.5 8.25A1.75 1.75 0 1 0 6.5 4.75a1.75 1.75 0 0 0 0 3.5ZM5 9.75h3V19H5V9.75Zm5.25 0h2.88v1.26h.04c.4-.76 1.39-1.56 2.87-1.56c3.06 0 3.63 2.01 3.63 4.62V19h-3v-4.37c0-1.04-.02-2.38-1.45-2.38c-1.45 0-1.67 1.13-1.67 2.3V19h-3V9.75Z"/></svg>
+                </a>
+                <a href="#" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" role="presentation"><path d="M12 3.75a8.25 8.25 0 0 0-2.61 16.08c.41.08.56-.18.56-.4v-1.4c-2.28.5-2.76-.97-2.76-.97c-.37-.95-.9-1.2-.9-1.2c-.73-.5.06-.49.06-.49c.8.06 1.22.82 1.22.82c.72 1.22 1.88.87 2.34.66c.07-.52.28-.87.5-1.07c-1.82-.21-3.74-.91-3.74-4.05c0-.9.32-1.63.83-2.2c-.08-.21-.36-1.05.08-2.18c0 0 .68-.22 2.23.84a7.65 7.65 0 0 1 4.06 0c1.55-1.06 2.23-.84 2.23-.84c.44 1.13.16 1.97.08 2.18c.52.57.83 1.3.83 2.2c0 3.15-1.92 3.84-3.75 4.05c.29.25.55.74.55 1.49v2.21c0 .22.15.49.57.4A8.25 8.25 0 0 0 12 3.75Z"/></svg>
+                </a>
+                <a href="#" aria-label="Email">
+                    <svg viewBox="0 0 24 24" role="presentation"><path d="M4.75 7.75A1.75 1.75 0 0 1 6.5 6h11A1.75 1.75 0 0 1 19.25 7.75v8.5A1.75 1.75 0 0 1 17.5 18h-11a1.75 1.75 0 0 1-1.75-1.75v-8.5Z"/><path d="m6 8l6 4l6-4"/></svg>
+                </a>
+            </div>
+        </section>
 
-        <div>
-            <h4>Contact</h4>
-            <p style="color:#ccc;">info@cybershieldconsulting.com</p>
-            <p style="color:#ccc;">DLP - CASB - Purview</p>
-            <p style="color:#00e5ff;">● 24/7 Support</p>
-        </div>
+        <section class="site-footer__links">
+            <h2>Quick Links</h2>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/services}">Services</a>
+            <a th:href="@{/expertise}">Expertise</a>
+            <a th:href="@{/about}">About</a>
+            <a th:href="@{/contact}">Contact</a>
+        </section>
 
+        <section class="site-footer__contact">
+            <h2>Contact</h2>
+            <p><span>Email</span> info@datashieldsecconsulting.com</p>
+            <p><span>Services</span> DLP - CASB - Purview - Testing</p>
+            <p><span>Availability</span> 24/7 Security Support</p>
+        </section>
     </div>
 
-</div>
+    <div class="site-footer__bottom">
+        <span>&copy; 2026 DataShieldSec Consulting. All rights reserved.</span>
+    </div>
+</footer>
 
+<script src="/js/script.js"></script>
 </body>
 </html>

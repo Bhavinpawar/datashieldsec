@@ -1,23 +1,84 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expertise</title>
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
-<body>
+<body class="expertise-page">
 
-<div th:replace="header :: header"></div>
+<div th:replace="~{header :: header}"></div>
 
-<section class="section">
-    <h1>Expertise</h1>
+<main class="expertise-layout">
+    <section class="expertise-hero">
+        <p class="expertise-hero__eyebrow">What We Do</p>
+        <h1 class="expertise-hero__title">Our Expertise</h1>
+        <div class="expertise-hero__underline"></div>
+    </section>
 
-    <div class="grid">
-        <div class="card">Data Protection</div>
-        <div class="card">DLP Solutions</div>
-        <div class="card">CASB Security</div>
-        <div class="card">Testing</div>
-    </div>
-</section>
+    <section class="expertise-grid">
+        <article class="expertise-card">
+            <div class="expertise-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M12 3.5l6 2V11c0 4.15-2.36 7.07-6 9.5c-3.64-2.43-6-5.35-6-9.5V5.5l6-2Z"/>
+                </svg>
+            </div>
+            <p class="expertise-card__label">Enterprise Data Security</p>
+            <h2 class="expertise-card__title">Data Protection</h2>
+            <p class="expertise-card__text">
+                Safeguarding sensitive data across your enterprise with comprehensive
+                DLP strategies and policies.
+            </p>
+        </article>
+
+        <article class="expertise-card">
+            <div class="expertise-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M8 11V8.75A4 4 0 0 1 12 4.75a4 4 0 0 1 4 4V11m-9 0h10a1.25 1.25 0 0 1 1.25 1.25v6A1.25 1.25 0 0 1 17 19.5H7A1.25 1.25 0 0 1 5.75 18.25v-6A1.25 1.25 0 0 1 7 11Z"/>
+                </svg>
+            </div>
+            <p class="expertise-card__label">Symantec &amp; Microsoft Purview</p>
+            <h2 class="expertise-card__title">DLP Solutions</h2>
+            <p class="expertise-card__text">
+                End-to-end implementation, configuration, and tuning of leading DLP
+                platforms.
+            </p>
+        </article>
+
+        <article class="expertise-card">
+            <div class="expertise-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M7.5 8.5h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-3 6h3v3h-3v-3ZM12 6.25V4.5m0 15v-1.75M6.25 12H4.5m15 0h-1.75"/>
+                </svg>
+            </div>
+            <p class="expertise-card__label">Cloud Access Security</p>
+            <h2 class="expertise-card__title">CASB Security</h2>
+            <p class="expertise-card__text">
+                Cloud Access Security Broker architecture, deployment and ongoing
+                management for cloud workloads.
+            </p>
+        </article>
+
+        <article class="expertise-card">
+            <div class="expertise-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="presentation">
+                    <path d="M7 6.5h10A1.5 1.5 0 0 1 18.5 8v8A1.5 1.5 0 0 1 17 17.5H7A1.5 1.5 0 0 1 5.5 16V8A1.5 1.5 0 0 1 7 6.5Zm2.5 4.75l1.7 1.7l3.3-3.45"/>
+                </svg>
+            </div>
+            <p class="expertise-card__label">QA &amp; Security Testing</p>
+            <h2 class="expertise-card__title">Software Testing</h2>
+            <p class="expertise-card__text">
+                Quality assurance and security testing methodologies for enterprise
+                applications and systems.
+            </p>
+        </article>
+    </section>
+</main>
+
+<a th:href="@{/about}" class="section-scroll-cue section-scroll-cue--standalone" aria-label="Go to about">
+    <span></span>
+</a>
 
 <script src="/js/script.js"></script>
 </body>

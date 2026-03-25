@@ -75,15 +75,25 @@
         </aside>
 
         <section class="contact-form-card">
-            <form class="contact-form-card__form">
+            <div class="contact-form-card__status contact-form-card__status--success"
+                 th:if="${contactStatus == 'success'}">
+                Your message has been sent successfully. We will get back to you soon.
+            </div>
+            <div class="contact-form-card__status contact-form-card__status--error"
+                 th:if="${contactStatus == 'error'}">
+                Please fill in Full Name, Email Address, and Message.
+            </div>
+
+            <form class="contact-form-card__form" th:action="@{/contact}" method="post" onsubmit="return window.handleContactSubmit(this);">
+                <input type="hidden" name="originPage" value="contact">
                 <div class="contact-form-card__row">
                     <label>
                         <span>Full Name *</span>
-                        <input type="text" name="fullName" autocomplete="name" placeholder="John Smith">
+                        <input type="text" name="fullName" autocomplete="name" placeholder="John Smith" required>
                     </label>
                     <label>
                         <span>Email Address *</span>
-                        <input type="email" name="email" autocomplete="email" placeholder="john@company.com">
+                        <input type="email" name="email" autocomplete="email" placeholder="john@company.com" required>
                     </label>
                 </div>
 
@@ -94,10 +104,10 @@
 
                 <label>
                     <span>Message *</span>
-                    <textarea rows="5" name="message" placeholder="Describe your cybersecurity needs..."></textarea>
+                    <textarea rows="5" name="message" placeholder="Describe your cybersecurity needs..." required></textarea>
                 </label>
 
-                <button type="button" class="btn btn-primary contact-form-card__submit">Send Message</button>
+                <button type="submit" class="btn btn-primary contact-form-card__submit">Send Message</button>
             </form>
         </section>
     </section>

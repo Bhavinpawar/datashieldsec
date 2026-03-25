@@ -87,3 +87,20 @@ if (isHomePage) {
 } else {
     setActiveNav(null);
 }
+
+window.handleContactSubmit = (form) => {
+    if (form.dataset.submitting === "true") {
+        return false;
+    }
+
+    const submitButton = form.querySelector(".contact-form-card__submit");
+    form.dataset.submitting = "true";
+
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.dataset.originalText = submitButton.textContent;
+        submitButton.textContent = "Sending...";
+    }
+
+    return true;
+};

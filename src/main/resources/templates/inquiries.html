@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Inquiries</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="inquiries-page">
+
+<main class="inquiries-layout">
+    <section class="inquiries-hero">
+        <p class="inquiries-hero__eyebrow">Admin Dashboard</p>
+        <h1 class="inquiries-hero__title">Contact Inquiries</h1>
+        <p class="inquiries-hero__text">Search, export, and manage saved website messages.</p>
+    </section>
+
+    <section class="inquiries-panel">
+        <div class="inquiries-panel__topbar">
+            <span th:text="'Total inquiries: ' + ${#lists.size(inquiries)}">Total inquiries: 0</span>
+
+            <div class="inquiries-panel__actions">
+                <a th:href="@{/admin/inquiries/export/csv(keyword=${keyword})}" class="btn btn-secondary">Export CSV</a>
+                <a th:href="@{/admin/inquiries/export/excel(keyword=${keyword})}" class="btn btn-secondary">Export Excel</a>
+                <form th:action="@{/admin/logout}" method="post" class="inquiries-panel__logout">
+                    <button type="submit" class="btn btn-primary">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <form th:action="@{/admin/inquiries}" method="get" class="inquiries-search">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name, email, company, or message">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a th:href="@{/admin/inquiries}" class="btn btn-secondary">Clear</a>
+        </form>
+
+        <div class="inquiries-empty" th:if="${#lists.isEmpty(inquiries)}">
+            No contact inquiries found for the current search.
+        </div>
+
+        <div class="inquiries-table-wrap" th:if="${not #lists.isEmpty(inquiries)}">
+            <table class="inquiries-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Message</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="inquiry : ${inquiries}">
+                    <td th:text="${inquiry.id}">1</td>
+                    <td th:text="${inquiry.fullName}">John Smith</td>
+                    <td th:text="${inquiry.email}">john@company.com</td>
+                    <td th:text="${inquiry.company != null ? inquiry.company : '-'}">Acme Corporation</td>
+                    <td class="inquiries-table__message" th:text="${inquiry.message}">Message</td>
+                    <td th:text="${#temporals.format(inquiry.createdAt, 'dd MMM yyyy, hh:mm a')}">25 Mar 2026, 03:00 PM</td>
+                    <td>
+                        <form th:action="@{'/admin/inquiries/' + ${inquiry.id} + '/delete'}" method="post" class="inquiries-delete-form">
+                            <input type="hidden" name="keyword" th:value="${keyword}">
+                            <button type="submit" class="btn btn-secondary inquiries-delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

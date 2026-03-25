@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-login-page">
+
+<main class="admin-login-layout">
+    <section class="admin-login-card">
+        <p class="admin-login-card__eyebrow">Protected Area</p>
+        <h1 class="admin-login-card__title">Admin Login</h1>
+        <p class="admin-login-card__text">Use your separate admin ID and password to access saved inquiries.</p>
+
+        <div class="admin-login-card__error" th:if="${loginError}">
+            Invalid username or password. Please try again.
+        </div>
+
+        <form th:action="@{/admin/login}" method="post" class="admin-login-form">
+            <label>
+                <span>Login ID</span>
+                <input type="text" name="username" placeholder="admin" required>
+            </label>
+
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </label>
+
+            <button type="submit" class="btn btn-primary admin-login-form__submit">Sign In</button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

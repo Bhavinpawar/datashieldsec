@@ -15,9 +15,82 @@
         <p class="inquiries-hero__text">Search, export, and manage saved website messages.</p>
     </section>
 
+    <section class="inquiries-overview">
+        <article class="inquiries-stat-card">
+            <span class="inquiries-stat-card__label">Total Inquiries</span>
+            <strong class="inquiries-stat-card__value" th:text="${totalInquiryCount}">0</strong>
+            <span class="inquiries-stat-card__meta">All contact form submissions stored in MySQL.</span>
+        </article>
+
+        <article class="inquiries-stat-card">
+            <span class="inquiries-stat-card__label">Today</span>
+            <strong class="inquiries-stat-card__value" th:text="${todayInquiryCount}">0</strong>
+            <span class="inquiries-stat-card__meta">New inquiries received today.</span>
+        </article>
+
+        <article class="inquiries-stat-card">
+            <span class="inquiries-stat-card__label">This Week</span>
+            <strong class="inquiries-stat-card__value" th:text="${weekInquiryCount}">0</strong>
+            <span class="inquiries-stat-card__meta">Messages received since Monday.</span>
+        </article>
+
+        <article class="inquiries-stat-card">
+            <span class="inquiries-stat-card__label">Unique Contacts</span>
+            <strong class="inquiries-stat-card__value" th:text="${uniqueEmailCount}">0</strong>
+            <span class="inquiries-stat-card__meta">Distinct email addresses collected.</span>
+        </article>
+    </section>
+
+    <section class="inquiries-insights">
+        <article class="inquiries-insight-card">
+            <div class="inquiries-insight-card__header">
+                <h2>Latest Inquiry</h2>
+                <span class="inquiries-chip" th:if="${latestInquiry != null}"
+                      th:text="${#temporals.format(latestInquiry.createdAt, 'dd MMM yyyy, hh:mm a')}">25 Mar 2026, 03:00 PM</span>
+            </div>
+
+            <div th:if="${latestInquiry != null}" class="inquiries-insight-card__body">
+                <strong th:text="${latestInquiry.fullName}">John Smith</strong>
+                <p th:text="${latestInquiry.email}">john@company.com</p>
+                <p th:text="${latestInquiry.company != null ? latestInquiry.company : 'No company provided'}">Acme Corporation</p>
+                <p class="inquiries-insight-card__message" th:text="${latestInquiry.message}">Message preview</p>
+            </div>
+
+            <div th:if="${latestInquiry == null}" class="inquiries-empty">
+                No inquiries have been submitted yet.
+            </div>
+        </article>
+
+        <article class="inquiries-insight-card">
+            <div class="inquiries-insight-card__header">
+                <h2>Search Snapshot</h2>
+                <span class="inquiries-chip" th:if="${searchActive}">Filter Active</span>
+                <span class="inquiries-chip" th:if="${not searchActive}">All Records</span>
+            </div>
+
+            <div class="inquiries-insight-card__body">
+                <strong th:text="${filteredInquiryCount} + ' results'">0 results</strong>
+                <p th:if="${searchActive}">
+                    Showing matches for
+                    <span class="inquiries-insight-card__highlight" th:text="${keyword}">john</span>
+                </p>
+                <p th:if="${not searchActive}">
+                    No search filter is applied. You are viewing every saved inquiry.
+                </p>
+                <p th:if="${latestFilteredInquiry != null}">
+                    Most recent visible inquiry:
+                    <span class="inquiries-insight-card__highlight" th:text="${latestFilteredInquiry.fullName}">John Smith</span>
+                </p>
+                <p th:if="${latestFilteredInquiry == null}">
+                    There are no inquiry records matching the current filter.
+                </p>
+            </div>
+        </article>
+    </section>
+
     <section class="inquiries-panel">
         <div class="inquiries-panel__topbar">
-            <span th:text="'Total inquiries: ' + ${#lists.size(inquiries)}">Total inquiries: 0</span>
+            <span th:text="'Showing inquiries: ' + ${filteredInquiryCount}">Showing inquiries: 0</span>
 
             <div class="inquiries-panel__actions">
                 <a th:href="@{/admin/inquiries/export/csv(keyword=${keyword})}" class="btn btn-secondary">Export CSV</a>

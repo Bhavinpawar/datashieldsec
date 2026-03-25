@@ -9,6 +9,7 @@ public class AdminCredentialsProperties {
 
     private String username;
     private String password;
+    private String passwordHash;
 
     public String getUsername() {
         return username;
@@ -24,5 +25,13 @@ public class AdminCredentialsProperties {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 }

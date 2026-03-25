@@ -2,11 +2,15 @@ package com.datashieldsec.datashieldsec.controller;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 
 import com.datashieldsec.datashieldsec.admin.AdminCredentialsProperties;
+import com.datashieldsec.datashieldsec.admin.AdminPasswordHasher;
 import com.datashieldsec.datashieldsec.admin.AdminSession;
 import com.datashieldsec.datashieldsec.contact.ContactInquiry;
 import com.datashieldsec.datashieldsec.contact.ContactInquiryRepository;
@@ -31,13 +35,16 @@ public class AdminController {
 
     private final ContactInquiryRepository contactInquiryRepository;
     private final AdminCredentialsProperties adminCredentialsProperties;
+    private final AdminPasswordHasher adminPasswordHasher;
 
     public AdminController(
             ContactInquiryRepository contactInquiryRepository,
-            AdminCredentialsProperties adminCredentialsProperties
+            AdminCredentialsProperties adminCredentialsProperties,
+            AdminPasswordHasher adminPasswordHasher
     ) {
         this.contactInquiryRepository = contactInquiryRepository;
         this.adminCredentialsProperties = adminCredentialsProperties;
+        this.adminPasswordHasher = adminPasswordHasher;
     }
 
     @GetMapping("/admin/login")
@@ -56,7 +63,7 @@ public class AdminController {
             HttpSession session
     ) {
         if (adminCredentialsProperties.getUsername().equals(username)
-                && adminCredentialsProperties.getPassword().equals(password)) {
+                && passwordMatches(password)) {
             session.setAttribute(AdminSession.ADMIN_AUTH_KEY, true);
             return "redirect:/admin/inquiries";
         }
@@ -72,18 +79,12 @@ public class AdminController {
 
     @GetMapping("/admin/inquiries")
     public String inquiries(@RequestParam(required = false) String keyword, Model model) {
-        List<ContactInquiry> inquiries = isBlank(keyword)
-                ? contactInquiryRepository.findAllByOrderByCreatedAtDesc()
-                : contactInquiryRepository
-                .findByFullNameContainingIgnoreCaseOrEmailContainingIgnoreCaseOrCompanyContainingIgnoreCaseOrMessageContainingIgnoreCaseOrderByCreatedAtDesc(
-                        keyword.trim(),
-                        keyword.trim(),
-                        keyword.trim(),
-                        keyword.trim()
-                );
+        List<ContactInquiry> allInquiries = contactInquiryRepository.findAllByOrderByCreatedAtDesc();
+        List<ContactInquiry> inquiries = filterInquiries(keyword);
 
         model.addAttribute("inquiries", inquiries);
         model.addAttribute("keyword", keyword == null ? "" : keyword);
+        addDashboardStats(model, allInquiries, inquiries, keyword);
         return "inquiries";
     }
 
@@ -157,6 +158,10 @@ public class AdminController {
     }
 
     private List<ContactInquiry> fetchInquiries(String keyword) {
+        return filterInquiries(keyword);
+    }
+
+    private List<ContactInquiry> filterInquiries(String keyword) {
         return isBlank(keyword)
                 ? contactInquiryRepository.findAllByOrderByCreatedAtDesc()
                 : contactInquiryRepository
@@ -168,6 +173,46 @@ public class AdminController {
                 );
     }
 
+    private void addDashboardStats(
+            Model model,
+            List<ContactInquiry> allInquiries,
+            List<ContactInquiry> filteredInquiries,
+            String keyword
+    ) {
+        LocalDate today = LocalDate.now();
+        LocalDate weekStart = today.with(TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+
+        long todayCount = allInquiries.stream()
+                .filter(inquiry -> inquiry.getCreatedAt() != null && inquiry.getCreatedAt().toLocalDate().isEqual(today))
+                .count();
+
+        long weekCount = allInquiries.stream()
+                .filter(inquiry -> inquiry.getCreatedAt() != null
+                        && !inquiry.getCreatedAt().toLocalDate().isBefore(weekStart))
+                .count();
+
+        long uniqueEmailCount = allInquiries.stream()
+                .map(ContactInquiry::getEmail)
+                .filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(email -> !email.isEmpty())
+                .map(String::toLowerCase)
+                .distinct()
+                .count();
+
+        ContactInquiry latestInquiry = allInquiries.isEmpty() ? null : allInquiries.get(0);
+        ContactInquiry latestFilteredInquiry = filteredInquiries.isEmpty() ? null : filteredInquiries.get(0);
+
+        model.addAttribute("totalInquiryCount", allInquiries.size());
+        model.addAttribute("filteredInquiryCount", filteredInquiries.size());
+        model.addAttribute("todayInquiryCount", todayCount);
+        model.addAttribute("weekInquiryCount", weekCount);
+        model.addAttribute("uniqueEmailCount", uniqueEmailCount);
+        model.addAttribute("searchActive", !isBlank(keyword));
+        model.addAttribute("latestInquiry", latestInquiry);
+        model.addAttribute("latestFilteredInquiry", latestFilteredInquiry);
+    }
+
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
     }
@@ -175,5 +220,15 @@ public class AdminController {
     private String csvValue(String value) {
         String sanitized = value == null ? "" : value.replace("\"", "\"\"");
         return "\"" + sanitized + "\"";
+    }
+
+    private boolean passwordMatches(String rawPassword) {
+        if (adminCredentialsProperties.getPasswordHash() != null
+                && !adminCredentialsProperties.getPasswordHash().isBlank()) {
+            return adminPasswordHasher.matches(rawPassword, adminCredentialsProperties.getPasswordHash());
+        }
+
+        return adminCredentialsProperties.getPassword() != null
+                && adminCredentialsProperties.getPassword().equals(rawPassword);
     }
 }

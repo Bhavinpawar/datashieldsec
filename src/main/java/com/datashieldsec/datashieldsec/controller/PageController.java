@@ -1,6 +1,9 @@
 package com.datashieldsec.datashieldsec.controller;
 
+import java.util.List;
+
 import com.datashieldsec.datashieldsec.contact.ContactInquiry;
+import com.datashieldsec.datashieldsec.contact.ContactNotificationService;
 import com.datashieldsec.datashieldsec.contact.ContactInquiryRepository;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
@@ -12,9 +15,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class PageController {
 
     private final ContactInquiryRepository contactInquiryRepository;
+    private final ContactNotificationService contactNotificationService;
 
-    public PageController(ContactInquiryRepository contactInquiryRepository) {
+    public PageController(
+            ContactInquiryRepository contactInquiryRepository,
+            ContactNotificationService contactNotificationService
+    ) {
         this.contactInquiryRepository = contactInquiryRepository;
+        this.contactNotificationService = contactNotificationService;
     }
 
     @GetMapping("/")
@@ -26,6 +34,90 @@ public class PageController {
     @GetMapping("/services")
     public String services() {
         return "services";
+    }
+
+    @GetMapping("/services/symantec-dlp")
+    public String symantecDlp(Model model) {
+        return renderServiceDetail(
+                model,
+                "Enterprise DLP",
+                "Symantec DLP",
+                "End-to-end Symantec DLP implementation, policy tuning, incident response workflows, and long-term optimization for enterprise environments.",
+                "We design and operate Symantec DLP programs that help your teams reduce data-loss exposure without slowing down business users.",
+                List.of(
+                        "Policy design and rule tuning for email, endpoint, and network channels",
+                        "Incident triage workflows, remediation playbooks, and analyst enablement",
+                        "System health checks, performance optimization, and upgrade support"
+                ),
+                List.of(
+                        "Reduced false positives and stronger policy accuracy",
+                        "Better incident handling and governance visibility",
+                        "A scalable DLP operating model for ongoing compliance"
+                )
+        );
+    }
+
+    @GetMapping("/services/microsoft-purview")
+    public String microsoftPurview(Model model) {
+        return renderServiceDetail(
+                model,
+                "Information Protection",
+                "Microsoft Purview",
+                "Information protection, compliance, and data governance with Microsoft Purview from setup through policy management and rollout.",
+                "We help organizations deploy Purview in a practical way, aligning labels, policies, and compliance controls with real business processes.",
+                List.of(
+                        "Sensitivity labeling, auto-labeling, and protection policy setup",
+                        "Data lifecycle, insider risk, and compliance policy alignment",
+                        "Operational handover, tuning, and governance reporting"
+                ),
+                List.of(
+                        "Better data classification across Microsoft 365 workloads",
+                        "Clearer compliance controls and policy visibility",
+                        "Faster user adoption with lower operational friction"
+                )
+        );
+    }
+
+    @GetMapping("/services/dlp-migration")
+    public String dlpMigration(Model model) {
+        return renderServiceDetail(
+                model,
+                "Tool Migration",
+                "DLP Migration",
+                "Seamless migration from one DLP platform to another with minimal disruption, preserved intent, and controlled rollout planning.",
+                "We translate existing policies, controls, and response models into a clean migration path so you can modernize without losing protection.",
+                List.of(
+                        "Current-state assessment and migration roadmap",
+                        "Policy mapping, validation, and staged transition planning",
+                        "Parallel run support, cutover coordination, and stabilization"
+                ),
+                List.of(
+                        "Lower migration risk and fewer business interruptions",
+                        "Preserved security intent during platform changes",
+                        "A cleaner target-state DLP posture after cutover"
+                )
+        );
+    }
+
+    @GetMapping("/services/casb-deployment")
+    public String casbDeployment(Model model) {
+        return renderServiceDetail(
+                model,
+                "Cloud Security",
+                "CASB Deployment",
+                "Enterprise CASB implementation for visibility, policy enforcement, shadow IT discovery, and cloud risk reduction across modern SaaS environments.",
+                "We help teams deploy and operationalize CASB controls that give better insight into cloud usage while supporting secure adoption.",
+                List.of(
+                        "CASB architecture, connector setup, and policy baseline design",
+                        "Shadow IT discovery and sanctioned application governance",
+                        "Integration support with identity, DLP, and incident workflows"
+                ),
+                List.of(
+                        "Improved visibility into cloud application usage",
+                        "More consistent security policy enforcement across SaaS tools",
+                        "Stronger control of data movement in cloud ecosystems"
+                )
+        );
     }
 
     @GetMapping("/expertise")
@@ -62,6 +154,7 @@ public class PageController {
         inquiry.setCompany(normalizeOptional(company));
         inquiry.setMessage(message.trim());
         contactInquiryRepository.save(inquiry);
+        contactNotificationService.sendAdminNotification(inquiry);
 
         return redirectTarget(originPage, "success");
     }
@@ -76,5 +169,23 @@ public class PageController {
 
     private String normalizeOptional(String value) {
         return isBlank(value) ? null : value.trim();
+    }
+
+    private String renderServiceDetail(
+            Model model,
+            String eyebrow,
+            String title,
+            String summary,
+            String lead,
+            List<String> capabilities,
+            List<String> outcomes
+    ) {
+        model.addAttribute("serviceEyebrow", eyebrow);
+        model.addAttribute("serviceTitle", title);
+        model.addAttribute("serviceSummary", summary);
+        model.addAttribute("serviceLead", lead);
+        model.addAttribute("serviceCapabilities", capabilities);
+        model.addAttribute("serviceOutcomes", outcomes);
+        return "service-detail";
     }
 }

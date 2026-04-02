@@ -7,7 +7,10 @@ const isHomePage = currentPath === "/" && homeSections.length > 0;
 function setActiveNav(activeSection) {
     navLinks.forEach((link) => {
         const matchesHomeSection = activeSection && link.dataset.homeSection === activeSection;
-        const matchesPath = !isHomePage && link.dataset.navLink === currentPath;
+        const matchesPath = !isHomePage && (
+            link.dataset.navLink === currentPath ||
+            (link.dataset.navLink !== "/" && currentPath.startsWith(`${link.dataset.navLink}/`))
+        );
         link.classList.toggle("is-active", matchesHomeSection || matchesPath);
     });
 

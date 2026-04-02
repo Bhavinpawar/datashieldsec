@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${serviceTitle} + ' | Services'">Service Detail</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="service-detail-page">
+
+<div th:replace="~{header :: header}"></div>
+
+<main class="service-detail-layout">
+    <section class="service-detail-hero">
+        <div class="service-detail-hero__content">
+            <p class="service-detail-hero__eyebrow" th:text="${serviceEyebrow}">Enterprise DLP</p>
+            <h1 class="service-detail-hero__title" th:text="${serviceTitle}">Symantec DLP</h1>
+            <p class="service-detail-hero__summary" th:text="${serviceSummary}">
+                End-to-end service summary goes here.
+            </p>
+
+            <div class="service-detail-hero__actions">
+                <a th:href="@{/contact}" class="btn btn-primary">Request Consultation</a>
+                <a th:href="@{/services}" class="btn btn-secondary">Back to Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-detail-content">
+        <article class="service-detail-card service-detail-card--lead">
+            <p class="service-detail-card__eyebrow">Overview</p>
+            <h2 class="service-detail-card__title">How We Help</h2>
+            <p class="service-detail-card__text" th:text="${serviceLead}">
+                Service detail lead copy.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">Core Capabilities</p>
+            <h2 class="service-detail-card__title">What’s Included</h2>
+            <ul class="service-detail-list">
+                <li th:each="capability : ${serviceCapabilities}" th:text="${capability}">
+                    Capability item
+                </li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">Expected Outcomes</p>
+            <h2 class="service-detail-card__title">What You Gain</h2>
+            <ul class="service-detail-list">
+                <li th:each="outcome : ${serviceOutcomes}" th:text="${outcome}">
+                    Outcome item
+                </li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="service-detail-cta">
+        <p class="service-detail-cta__eyebrow">Next Step</p>
+        <h2 class="service-detail-cta__title">Ready To Discuss This Service?</h2>
+        <p class="service-detail-cta__text">
+            Share your current security priorities and we’ll help map the right implementation path.
+        </p>
+        <a th:href="@{/contact}" class="btn btn-primary">Contact Us</a>
+    </section>
+</main>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 package com.datashieldsec.datashieldsec.controller;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
+import com.datashieldsec.datashieldsec.admin.CsrfTokenService;
 import com.datashieldsec.datashieldsec.contact.ContactInquiry;
 import com.datashieldsec.datashieldsec.contact.ContactNotificationService;
 import com.datashieldsec.datashieldsec.contact.ContactInquiryRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,15 +17,21 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class PageController {
 
+    private static final Pattern EMAIL_PATTERN =
+            Pattern.compile("^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$", Pattern.CASE_INSENSITIVE);
+
     private final ContactInquiryRepository contactInquiryRepository;
     private final ContactNotificationService contactNotificationService;
+    private final CsrfTokenService csrfTokenService;
 
     public PageController(
             ContactInquiryRepository contactInquiryRepository,
-            ContactNotificationService contactNotificationService
+            ContactNotificationService contactNotificationService,
+            CsrfTokenService csrfTokenService
     ) {
         this.contactInquiryRepository = contactInquiryRepository;
         this.contactNotificationService = contactNotificationService;
+        this.csrfTokenService = csrfTokenService;
     }
 
     @GetMapping("/")
@@ -58,24 +67,8 @@ public class PageController {
     }
 
     @GetMapping("/services/microsoft-purview")
-    public String microsoftPurview(Model model) {
-        return renderServiceDetail(
-                model,
-                "Information Protection",
-                "Microsoft Purview",
-                "Information protection, compliance, and data governance with Microsoft Purview from setup through policy management and rollout.",
-                "We help organizations deploy Purview in a practical way, aligning labels, policies, and compliance controls with real business processes.",
-                List.of(
-                        "Sensitivity labeling, auto-labeling, and protection policy setup",
-                        "Data lifecycle, insider risk, and compliance policy alignment",
-                        "Operational handover, tuning, and governance reporting"
-                ),
-                List.of(
-                        "Better data classification across Microsoft 365 workloads",
-                        "Clearer compliance controls and policy visibility",
-                        "Faster user adoption with lower operational friction"
-                )
-        );
+    public String microsoftPurview() {
+        return "microsoft-purview";
     }
 
     @GetMapping("/services/dlp-migration")
@@ -142,9 +135,15 @@ public class PageController {
             @RequestParam String email,
             @RequestParam(required = false) String company,
             @RequestParam String message,
-            @RequestParam(defaultValue = "contact") String originPage
+            @RequestParam(defaultValue = "contact") String originPage,
+            @RequestParam("_csrf") String csrfToken,
+            HttpSession session
     ) {
-        if (isBlank(fullName) || isBlank(email) || isBlank(message)) {
+        if (!csrfTokenService.isValid(session, csrfToken)) {
+            return redirectTarget(originPage, "error");
+        }
+
+        if (!isValidContactPayload(fullName, email, company, message)) {
             return redirectTarget(originPage, "error");
         }
 
@@ -169,6 +168,27 @@ public class PageController {
 
     private String normalizeOptional(String value) {
         return isBlank(value) ? null : value.trim();
+    }
+
+    private boolean isValidContactPayload(String fullName, String email, String company, String message) {
+        if (isBlank(fullName) || isBlank(email) || isBlank(message)) {
+            return false;
+        }
+
+        String trimmedFullName = fullName.trim();
+        String trimmedEmail = email.trim();
+        String trimmedMessage = message.trim();
+        String trimmedCompany = normalizeOptional(company);
+
+        if (trimmedFullName.length() > 120 || trimmedEmail.length() > 160 || trimmedMessage.length() > 2000) {
+            return false;
+        }
+
+        if (trimmedCompany != null && trimmedCompany.length() > 160) {
+            return false;
+        }
+
+        return EMAIL_PATTERN.matcher(trimmedEmail).matches();
     }
 
     private String renderServiceDetail(

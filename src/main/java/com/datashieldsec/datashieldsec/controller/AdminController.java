@@ -10,10 +10,14 @@ import java.util.List;
 import java.util.Objects;
 
 import com.datashieldsec.datashieldsec.admin.AdminCredentialsProperties;
+import com.datashieldsec.datashieldsec.admin.AdminLoginThrottleService;
+import com.datashieldsec.datashieldsec.admin.AdminMfaService;
 import com.datashieldsec.datashieldsec.admin.AdminPasswordHasher;
 import com.datashieldsec.datashieldsec.admin.AdminSession;
+import com.datashieldsec.datashieldsec.admin.CsrfTokenService;
 import com.datashieldsec.datashieldsec.contact.ContactInquiry;
 import com.datashieldsec.datashieldsec.contact.ContactInquiryRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -36,15 +40,24 @@ public class AdminController {
     private final ContactInquiryRepository contactInquiryRepository;
     private final AdminCredentialsProperties adminCredentialsProperties;
     private final AdminPasswordHasher adminPasswordHasher;
+    private final AdminMfaService adminMfaService;
+    private final AdminLoginThrottleService adminLoginThrottleService;
+    private final CsrfTokenService csrfTokenService;
 
     public AdminController(
             ContactInquiryRepository contactInquiryRepository,
             AdminCredentialsProperties adminCredentialsProperties,
-            AdminPasswordHasher adminPasswordHasher
+            AdminPasswordHasher adminPasswordHasher,
+            AdminMfaService adminMfaService,
+            AdminLoginThrottleService adminLoginThrottleService,
+            CsrfTokenService csrfTokenService
     ) {
         this.contactInquiryRepository = contactInquiryRepository;
         this.adminCredentialsProperties = adminCredentialsProperties;
         this.adminPasswordHasher = adminPasswordHasher;
+        this.adminMfaService = adminMfaService;
+        this.adminLoginThrottleService = adminLoginThrottleService;
+        this.csrfTokenService = csrfTokenService;
     }
 
     @GetMapping("/admin/login")
@@ -52,7 +65,11 @@ public class AdminController {
         if (Boolean.TRUE.equals(session.getAttribute(AdminSession.ADMIN_AUTH_KEY))) {
             return "redirect:/admin/inquiries";
         }
+        if (Boolean.TRUE.equals(session.getAttribute(AdminSession.ADMIN_MFA_PENDING_KEY))) {
+            return "redirect:/admin/login/mfa";
+        }
         model.addAttribute("loginError", "true".equalsIgnoreCase(error));
+        model.addAttribute("loginLocked", "locked".equalsIgnoreCase(error));
         return "admin-login";
     }
 
@@ -60,19 +77,94 @@ public class AdminController {
     public String login(
             @RequestParam String username,
             @RequestParam String password,
+            @RequestParam("_csrf") String csrfToken,
+            HttpServletRequest request,
             HttpSession session
     ) {
+        if (!csrfTokenService.isValid(session, csrfToken)) {
+            return "redirect:/admin/login?error=true";
+        }
+
+        String throttleKey = loginThrottleKey(request, username);
+        if (adminLoginThrottleService.isLocked(throttleKey)) {
+            return "redirect:/admin/login?error=locked";
+        }
+
         if (adminCredentialsProperties.getUsername().equals(username)
                 && passwordMatches(password)) {
+            adminLoginThrottleService.reset(throttleKey);
+            request.changeSessionId();
+
+            if (adminMfaService.isEnabled()) {
+                session.setAttribute(AdminSession.ADMIN_MFA_PENDING_KEY, true);
+                session.removeAttribute(AdminSession.ADMIN_AUTH_KEY);
+                return "redirect:/admin/login/mfa";
+            }
+
             session.setAttribute(AdminSession.ADMIN_AUTH_KEY, true);
+            session.removeAttribute(AdminSession.ADMIN_MFA_PENDING_KEY);
             return "redirect:/admin/inquiries";
         }
 
+        adminLoginThrottleService.recordFailure(throttleKey);
         return "redirect:/admin/login?error=true";
     }
 
+    @GetMapping("/admin/login/mfa")
+    public String mfaPage(@RequestParam(required = false) String error, HttpSession session, Model model) {
+        if (Boolean.TRUE.equals(session.getAttribute(AdminSession.ADMIN_AUTH_KEY))) {
+            return "redirect:/admin/inquiries";
+        }
+
+        if (!Boolean.TRUE.equals(session.getAttribute(AdminSession.ADMIN_MFA_PENDING_KEY))) {
+            return "redirect:/admin/login";
+        }
+
+        model.addAttribute("mfaError", "true".equalsIgnoreCase(error));
+        model.addAttribute("mfaLocked", "locked".equalsIgnoreCase(error));
+        model.addAttribute("mfaSecret", adminMfaService.getManualEntryKey());
+        model.addAttribute("mfaQrCode", adminMfaService.getQrCodeDataUri());
+        return "admin-mfa";
+    }
+
+    @PostMapping("/admin/login/mfa")
+    public String verifyMfa(
+            @RequestParam String code,
+            @RequestParam("_csrf") String csrfToken,
+            HttpServletRequest request,
+            HttpSession session
+    ) {
+        if (!Boolean.TRUE.equals(session.getAttribute(AdminSession.ADMIN_MFA_PENDING_KEY))) {
+            return "redirect:/admin/login";
+        }
+
+        if (!csrfTokenService.isValid(session, csrfToken)) {
+            return "redirect:/admin/login?error=true";
+        }
+
+        String throttleKey = mfaThrottleKey(request);
+        if (adminLoginThrottleService.isLocked(throttleKey)) {
+            return "redirect:/admin/login/mfa?error=locked";
+        }
+
+        if (adminMfaService.verifyCode(code)) {
+            adminLoginThrottleService.reset(throttleKey);
+            request.changeSessionId();
+            session.setAttribute(AdminSession.ADMIN_AUTH_KEY, true);
+            session.removeAttribute(AdminSession.ADMIN_MFA_PENDING_KEY);
+            return "redirect:/admin/inquiries";
+        }
+
+        adminLoginThrottleService.recordFailure(throttleKey);
+        return "redirect:/admin/login/mfa?error=true";
+    }
+
     @PostMapping("/admin/logout")
-    public String logout(HttpSession session) {
+    public String logout(@RequestParam("_csrf") String csrfToken, HttpSession session) {
+        if (!csrfTokenService.isValid(session, csrfToken)) {
+            return "redirect:/admin/login";
+        }
+
         session.invalidate();
         return "redirect:/admin/login";
     }
@@ -89,7 +181,16 @@ public class AdminController {
     }
 
     @PostMapping("/admin/inquiries/{id}/delete")
-    public String deleteInquiry(@PathVariable Long id, @RequestParam(required = false) String keyword) {
+    public String deleteInquiry(
+            @PathVariable Long id,
+            @RequestParam(required = false) String keyword,
+            @RequestParam("_csrf") String csrfToken,
+            HttpSession session
+    ) {
+        if (!csrfTokenService.isValid(session, csrfToken)) {
+            return "redirect:/admin/inquiries";
+        }
+
         contactInquiryRepository.deleteById(id);
         return isBlank(keyword)
                 ? "redirect:/admin/inquiries"
@@ -230,5 +331,13 @@ public class AdminController {
 
         return adminCredentialsProperties.getPassword() != null
                 && adminCredentialsProperties.getPassword().equals(rawPassword);
+    }
+
+    private String loginThrottleKey(HttpServletRequest request, String username) {
+        return "login|" + request.getRemoteAddr() + "|" + username.trim().toLowerCase();
+    }
+
+    private String mfaThrottleKey(HttpServletRequest request) {
+        return "mfa|" + request.getRemoteAddr();
     }
 }

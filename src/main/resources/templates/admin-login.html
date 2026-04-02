@@ -17,8 +17,12 @@
         <div class="admin-login-card__error" th:if="${loginError}">
             Invalid username or password. Please try again.
         </div>
+        <div class="admin-login-card__error" th:if="${loginLocked}">
+            Too many failed attempts. Please wait a few minutes before trying again.
+        </div>
 
         <form th:action="@{/admin/login}" method="post" class="admin-login-form">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
             <label>
                 <span>Login ID</span>
                 <input type="text" name="username" placeholder="admin" required>

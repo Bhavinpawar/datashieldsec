@@ -96,6 +96,7 @@
                 <a th:href="@{/admin/inquiries/export/csv(keyword=${keyword})}" class="btn btn-secondary">Export CSV</a>
                 <a th:href="@{/admin/inquiries/export/excel(keyword=${keyword})}" class="btn btn-secondary">Export Excel</a>
                 <form th:action="@{/admin/logout}" method="post" class="inquiries-panel__logout">
+                    <input type="hidden" name="_csrf" th:value="${csrfToken}">
                     <button type="submit" class="btn btn-primary">Logout</button>
                 </form>
             </div>
@@ -135,6 +136,7 @@
                     <td>
                         <form th:action="@{'/admin/inquiries/' + ${inquiry.id} + '/delete'}" method="post" class="inquiries-delete-form">
                             <input type="hidden" name="keyword" th:value="${keyword}">
+                            <input type="hidden" name="_csrf" th:value="${csrfToken}">
                             <button type="submit" class="btn btn-secondary inquiries-delete-btn">Delete</button>
                         </form>
                     </td>

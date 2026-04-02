@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Purview | Services</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="service-detail-page">
+
+<div th:replace="~{header :: header}"></div>
+
+<main class="service-detail-layout service-detail-layout--rich">
+    <section class="service-detail-hero">
+        <div class="service-detail-hero__content">
+            <p class="service-detail-hero__eyebrow">Microsoft Purview Consulting Services</p>
+            <h1 class="service-detail-hero__title">Microsoft Purview</h1>
+            <p class="service-detail-hero__summary">
+                We provide end-to-end consulting services for Microsoft Purview to help organizations discover,
+                protect, and govern their data across on-premises, multi-cloud, and SaaS environments.
+            </p>
+            <p class="service-detail-hero__summary">
+                Our expertise ensures secure data handling, regulatory compliance, and improved visibility across
+                your data landscape.
+            </p>
+
+            <div class="service-detail-hero__actions">
+                <a th:href="@{/contact}" class="btn btn-primary">Request Consultation</a>
+                <a th:href="@{/services}" class="btn btn-secondary">Back to Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-detail-sections">
+        <article class="service-detail-card service-detail-card--lead">
+            <p class="service-detail-card__eyebrow">Our Core Capabilities</p>
+            <h2 class="service-detail-card__title">Major Modules We Cover</h2>
+            <p class="service-detail-card__text">
+                We cover all major modules within Microsoft Purview and align them with your data security,
+                governance, compliance, and privacy objectives.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">1. Data Security &amp; Protection</p>
+            <h2 class="service-detail-card__title">Protect Sensitive Data</h2>
+            <ul class="service-detail-list">
+                <li>Microsoft Information Protection (MIP) - Sensitivity labeling, encryption, and classification</li>
+                <li>Data Loss Prevention (DLP) - Policy design across endpoints, cloud apps, and services</li>
+                <li>Insider Risk Management - Detect and mitigate internal risks</li>
+                <li>Communication Compliance - Monitor and enforce communication policies</li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">2. Data Governance</p>
+            <h2 class="service-detail-card__title">Govern The Data Estate</h2>
+            <ul class="service-detail-list">
+                <li>Data Map &amp; Data Catalog - Automated data discovery and classification</li>
+                <li>Data Estate Insights - Visibility into sensitive data across the organization</li>
+                <li>Data Lifecycle Management - Retention, deletion, and regulatory compliance</li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">3. Risk &amp; Compliance</p>
+            <h2 class="service-detail-card__title">Investigate And Track Risk</h2>
+            <ul class="service-detail-list">
+                <li>eDiscovery (Standard &amp; Premium) - Investigation and legal hold management</li>
+                <li>Audit &amp; Compliance Manager - Compliance posture tracking and reporting</li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">4. Data Privacy &amp; Regulatory Compliance</p>
+            <h2 class="service-detail-card__title">Privacy Alignment</h2>
+            <ul class="service-detail-list">
+                <li>Privacy assessments and regulatory alignment (GDPR, etc.)</li>
+                <li>Data minimization and subject rights handling</li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">5. Integration &amp; Advanced Protection</p>
+            <h2 class="service-detail-card__title">Integrated Security Controls</h2>
+            <ul class="service-detail-list">
+                <li>Integration with Microsoft 365, Azure, and third-party platforms</li>
+                <li>Endpoint DLP, Cloud App Security (Defender for Cloud Apps) integration</li>
+                <li>Automation using workflows and APIs</li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="service-detail-content service-detail-content--dual">
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">Our Services</p>
+            <h2 class="service-detail-card__title">Consulting Delivery Scope</h2>
+            <ul class="service-detail-list">
+                <li>End-to-end Purview implementation</li>
+                <li>Migration from legacy solutions (e.g., Symantec DLP to Purview)</li>
+                <li>Policy design and optimization</li>
+                <li>Health check and maturity assessment</li>
+                <li>Automation and custom use-case development</li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">Why Choose Us</p>
+            <h2 class="service-detail-card__title">Why Teams Work With Us</h2>
+            <ul class="service-detail-list">
+                <li>Deep expertise in Microsoft Security &amp; Compliance</li>
+                <li>Proven experience in large-scale deployments</li>
+                <li>Tailored solutions aligned with business and regulatory needs</li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="service-detail-cta">
+        <p class="service-detail-cta__eyebrow">Next Step</p>
+        <h2 class="service-detail-cta__title">Ready To Discuss Microsoft Purview?</h2>
+        <p class="service-detail-cta__text">
+            Share your current compliance, DLP, or governance priorities and we’ll help map the right Purview implementation path.
+        </p>
+        <a th:href="@{/contact}" class="btn btn-primary">Contact Us</a>
+    </section>
+</main>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

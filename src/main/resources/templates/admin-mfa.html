@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin MFA Verification</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-login-page">
+
+<main class="admin-login-layout admin-login-layout--wide">
+    <section class="admin-login-card admin-login-card--mfa">
+        <p class="admin-login-card__eyebrow">Protected Area</p>
+        <h1 class="admin-login-card__title">Authenticator Verification</h1>
+        <p class="admin-login-card__text">
+            Scan the QR code with Google Authenticator or Microsoft Authenticator, then enter the 6-digit code to finish admin sign-in.
+        </p>
+
+        <div class="admin-login-card__error" th:if="${mfaError}">
+            Invalid MFA code. Please enter the latest 6-digit code from your authenticator app.
+        </div>
+        <div class="admin-login-card__error" th:if="${mfaLocked}">
+            Too many failed MFA attempts. Please wait a few minutes before trying again.
+        </div>
+
+        <div class="admin-mfa-setup">
+            <div class="admin-mfa-setup__qr" th:if="${mfaQrCode != null}">
+                <img th:src="${mfaQrCode}" alt="Admin MFA QR Code">
+            </div>
+
+            <div class="admin-mfa-setup__details">
+                <span class="admin-mfa-setup__label">Manual setup key</span>
+                <code class="admin-mfa-setup__secret" th:text="${mfaSecret}">ABCD EFGH IJKL MNOP</code>
+                <p class="admin-mfa-setup__hint">
+                    If QR scanning is not available, add a new TOTP account manually in your authenticator app and paste this key.
+                </p>
+            </div>
+        </div>
+
+        <form th:action="@{/admin/login/mfa}" method="post" class="admin-login-form">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <label>
+                <span>Authenticator Code</span>
+                <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required>
+            </label>
+
+            <button type="submit" class="btn btn-primary admin-login-form__submit">Verify &amp; Continue</button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

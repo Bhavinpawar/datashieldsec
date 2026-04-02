@@ -1031,6 +1031,144 @@ button {
   stroke-linejoin: round;
 }
 
+.service-detail-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(88, 232, 245, 0.12), transparent 24%),
+    linear-gradient(180deg, #040b10 0%, #03080d 100%);
+}
+
+.service-detail-layout {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 6.3rem 1.5rem 3rem;
+}
+
+.service-detail-layout--rich {
+  max-width: 84rem;
+}
+
+.service-detail-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 1.8rem;
+  border: 1px solid rgba(88, 232, 245, 0.16);
+  border-radius: 1rem;
+  background:
+    linear-gradient(140deg, rgba(7, 19, 27, 0.94), rgba(7, 16, 23, 0.86)),
+    radial-gradient(circle at top right, rgba(88, 232, 245, 0.08), transparent 38%);
+  box-shadow: 0 0 38px rgba(88, 232, 245, 0.06);
+}
+
+.service-detail-hero__content {
+  max-width: 46rem;
+}
+
+.service-detail-hero__eyebrow,
+.service-detail-card__eyebrow,
+.service-detail-cta__eyebrow {
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.service-detail-hero__title {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.service-detail-hero__summary {
+  margin-top: 0.9rem;
+  max-width: 42rem;
+  color: rgba(220, 234, 240, 0.82);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.service-detail-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.3rem;
+}
+
+.service-detail-content {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.service-detail-content--dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-detail-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.service-detail-card,
+.service-detail-cta {
+  padding: 1.35rem 1.4rem;
+  border: 1px solid rgba(88, 232, 245, 0.14);
+  border-radius: 0.9rem;
+  background: rgba(7, 17, 24, 0.88);
+  box-shadow: 0 0 28px rgba(88, 232, 245, 0.04);
+}
+
+.service-detail-card--lead {
+  background:
+    linear-gradient(180deg, rgba(8, 21, 29, 0.94), rgba(7, 17, 24, 0.88));
+}
+
+.service-detail-card__title,
+.service-detail-cta__title {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.service-detail-card__text,
+.service-detail-cta__text {
+  margin-top: 0.8rem;
+  color: rgba(214, 229, 236, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.85;
+}
+
+.service-detail-list {
+  display: grid;
+  gap: 0.72rem;
+  margin-top: 0.9rem;
+  padding-left: 1.05rem;
+  color: rgba(226, 239, 244, 0.84);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.service-detail-list li::marker {
+  color: var(--accent);
+}
+
+.service-detail-cta {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.service-detail-cta .btn {
+  margin-top: 1.2rem;
+}
+
 .expertise-page {
   background:
     radial-gradient(circle at top center, rgba(88, 232, 245, 0.05), transparent 26%),
@@ -1579,6 +1717,7 @@ button {
   max-width: 58rem;
   margin: 0 auto;
   padding: 2.7rem 1.5rem 2rem;
+  overflow: visible;
 }
 
 .brand-mark--footer {
@@ -1595,23 +1734,34 @@ button {
 
 .site-footer__socials {
   display: flex;
+  align-items: center;
   gap: 0.55rem;
   margin-top: 1.2rem;
 }
 
-.site-footer__socials a {
+.site-footer__socials a,
+.site-footer__social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 1.75rem;
   width: 1.75rem;
   height: 1.75rem;
   border: 1px solid rgba(88, 232, 245, 0.16);
   border-radius: 0.3rem;
   color: rgba(201, 219, 228, 0.7);
+  background: transparent;
   text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  vertical-align: middle;
+  line-height: 1;
+  position: relative;
+  top: 0;
 }
 
 .site-footer__socials svg {
+  display: block;
   width: 0.9rem;
   height: 0.9rem;
   fill: none;
@@ -1668,6 +1818,7 @@ button {
   color: rgba(201, 219, 228, 0.56);
   font-size: 0.68rem;
 }
+
 
 .inquiries-page {
   min-height: 100vh;
@@ -1940,12 +2091,20 @@ button {
   max-width: 28rem;
 }
 
+.admin-login-layout--wide {
+  max-width: 42rem;
+}
+
 .admin-login-card {
   padding: 1.5rem;
   border: 1px solid rgba(88, 232, 245, 0.16);
   border-radius: 0.85rem;
   background: rgba(7, 17, 24, 0.9);
   box-shadow: 0 0 30px rgba(88, 232, 245, 0.06);
+}
+
+.admin-login-card--mfa {
+  padding: 1.65rem;
 }
 
 .admin-login-card__eyebrow {
@@ -2009,12 +2168,81 @@ button {
   margin-top: 0.2rem;
 }
 
+.admin-mfa-setup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(88, 232, 245, 0.12);
+  border-radius: 0.7rem;
+  background: rgba(4, 14, 20, 0.72);
+}
+
+.admin-mfa-setup__qr {
+  width: 10rem;
+  height: 10rem;
+  padding: 0.65rem;
+  border-radius: 0.7rem;
+  background: #f7fdff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-mfa-setup__qr img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.admin-mfa-setup__details {
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+}
+
+.admin-mfa-setup__label {
+  color: rgba(201, 219, 228, 0.76);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-mfa-setup__secret {
+  display: inline-block;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(88, 232, 245, 0.14);
+  border-radius: 0.55rem;
+  background: rgba(8, 19, 27, 0.9);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  word-break: break-word;
+}
+
+.admin-mfa-setup__hint {
+  margin: 0;
+  color: rgba(201, 219, 228, 0.68);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 1080px) {
   .inquiries-overview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .inquiries-insights {
+    grid-template-columns: 1fr;
+  }
+
+  .service-detail-content,
+  .service-detail-content--dual,
+  .service-detail-sections {
     grid-template-columns: 1fr;
   }
 
@@ -2096,11 +2324,24 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .service-detail-content {
+    grid-template-columns: 1fr;
+  }
+
 }
 
 @media (max-width: 640px) {
   .inquiries-overview {
     grid-template-columns: 1fr;
+  }
+
+  .admin-mfa-setup {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-mfa-setup__qr {
+    width: min(12rem, 100%);
+    margin: 0 auto;
   }
 
   html {
@@ -2151,6 +2392,10 @@ button {
   }
 
   .services-layout {
+    padding-top: 10.4rem;
+  }
+
+  .service-detail-layout {
     padding-top: 10.4rem;
   }
 

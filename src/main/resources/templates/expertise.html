@@ -72,6 +72,7 @@
                 Quality assurance and security testing methodologies for enterprise
                 applications and systems.
             </p>
+            <a th:href="@{/expertise/software-testing}" class="expertise-card__link">Learn More <span aria-hidden="true">&rarr;</span></a>
         </article>
     </section>
 </main>
@@ -79,6 +80,8 @@
 <a th:href="@{/about}" class="section-scroll-cue section-scroll-cue--standalone" aria-label="Go to about">
     <span></span>
 </a>
+
+<div th:replace="~{tracking-consent :: trackingConsent}"></div>
 
 <script src="/js/script.js"></script>
 </body>

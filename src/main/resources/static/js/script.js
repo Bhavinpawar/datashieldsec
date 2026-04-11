@@ -107,3 +107,95 @@ window.handleContactSubmit = (form) => {
 
     return true;
 };
+
+const trackingConfig = window.dataShieldTrackingConfig || {
+    googleAnalyticsEnabled: false,
+    googleAnalyticsMeasurementId: "",
+    clarityEnabled: false,
+    clarityProjectId: ""
+};
+
+const trackingConsentKey = "datashieldsec_tracking_consent";
+const cookieBanner = document.getElementById("cookie-banner");
+const cookieAcceptBtn = document.getElementById("cookie-accept-btn");
+const cookieRejectBtn = document.getElementById("cookie-reject-btn");
+
+function hasValue(value) {
+    return typeof value === "string" && value.trim().length > 0;
+}
+
+function loadGoogleAnalytics(measurementId) {
+    if (!hasValue(measurementId) || document.querySelector('script[data-ds-ga="true"]')) {
+        return;
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+        window.dataLayer.push(arguments);
+    };
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.dataset.dsGa = "true";
+    document.head.appendChild(script);
+
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+        anonymize_ip: true
+    });
+}
+
+function loadClarity(projectId) {
+    if (!hasValue(projectId) || window.clarity) {
+        return;
+    }
+
+    ((c, l, a, r, i, t, y) => {
+        c[a] = c[a] || function () {
+            (c[a].q = c[a].q || []).push(arguments);
+        };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", projectId);
+}
+
+function applyTrackingConsent(consentValue) {
+    if (consentValue === "accepted") {
+        if (trackingConfig.googleAnalyticsEnabled) {
+            loadGoogleAnalytics(trackingConfig.googleAnalyticsMeasurementId);
+        }
+        if (trackingConfig.clarityEnabled) {
+            loadClarity(trackingConfig.clarityProjectId);
+        }
+    }
+
+    if (cookieBanner) {
+        cookieBanner.hidden = consentValue === "accepted" || consentValue === "rejected";
+    }
+}
+
+function setTrackingConsent(consentValue) {
+    window.localStorage.setItem(trackingConsentKey, consentValue);
+    applyTrackingConsent(consentValue);
+}
+
+const savedTrackingConsent = window.localStorage.getItem(trackingConsentKey);
+if (cookieBanner && !savedTrackingConsent) {
+    cookieBanner.hidden = false;
+}
+
+if (cookieAcceptBtn) {
+    cookieAcceptBtn.addEventListener("click", () => setTrackingConsent("accepted"));
+}
+
+if (cookieRejectBtn) {
+    cookieRejectBtn.addEventListener("click", () => setTrackingConsent("rejected"));
+}
+
+if (savedTrackingConsent) {
+    applyTrackingConsent(savedTrackingConsent);
+}

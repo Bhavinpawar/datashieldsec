@@ -1,0 +1,29 @@
+<div th:fragment="trackingConsent">
+    <section class="cookie-banner" id="cookie-banner" aria-label="Cookie consent banner" hidden>
+        <div class="cookie-banner__content">
+            <div class="cookie-banner__copy">
+                <p class="cookie-banner__eyebrow">Privacy &amp; Analytics</p>
+                <h2 class="cookie-banner__title">Help Us Improve DataShieldSec</h2>
+                <p class="cookie-banner__text">
+                    We use Google Analytics and Microsoft Clarity to understand traffic and improve the website experience.
+                    These tools load only if you accept analytics tracking.
+                    <a th:href="@{/privacy-policy}">Read our Privacy Policy</a>.
+                </p>
+            </div>
+
+            <div class="cookie-banner__actions">
+                <button type="button" class="btn btn-primary" id="cookie-accept-btn">Accept Analytics</button>
+                <button type="button" class="btn btn-secondary" id="cookie-reject-btn">Reject</button>
+            </div>
+        </div>
+    </section>
+
+    <script th:inline="javascript">
+        window.dataShieldTrackingConfig = {
+            googleAnalyticsEnabled: [[${trackingGoogleAnalyticsEnabled}]],
+            googleAnalyticsMeasurementId: [[${trackingGoogleAnalyticsMeasurementId}]],
+            clarityEnabled: [[${trackingClarityEnabled}]],
+            clarityProjectId: [[${trackingClarityProjectId}]]
+        };
+    </script>
+</div>

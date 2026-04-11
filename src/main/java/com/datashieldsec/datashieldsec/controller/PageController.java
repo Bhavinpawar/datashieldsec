@@ -118,9 +118,19 @@ public class PageController {
         return "expertise";
     }
 
+    @GetMapping("/expertise/software-testing")
+    public String softwareTesting() {
+        return "software-testing";
+    }
+
     @GetMapping("/about")
     public String about() {
         return "about";
+    }
+
+    @GetMapping("/privacy-policy")
+    public String privacyPolicy() {
+        return "privacy-policy";
     }
 
     @GetMapping("/contact")

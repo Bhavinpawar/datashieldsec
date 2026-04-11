@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="service-detail-page">
+
+<div th:replace="~{header :: header}"></div>
+
+<main class="service-detail-layout">
+    <section class="service-detail-hero">
+        <div class="service-detail-hero__content">
+            <p class="service-detail-hero__eyebrow">Privacy &amp; Cookies</p>
+            <h1 class="service-detail-hero__title">Privacy Policy</h1>
+            <p class="service-detail-hero__summary">
+                This policy explains what information DataShieldSec Consulting collects, how it is used, and how analytics consent works on this website.
+            </p>
+            <div class="service-detail-hero__actions">
+                <a th:href="@{/contact}" class="btn btn-primary">Contact Us</a>
+                <a th:href="@{/}" class="btn btn-secondary">Back to Website</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-detail-sections">
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">1. Information You Provide</p>
+            <h2 class="service-detail-card__title">Contact Form Data</h2>
+            <p class="service-detail-card__text">
+                When you submit our contact form, we may collect your name, email address, company name, message, and submission timestamp so we can respond to your inquiry.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">2. Analytics &amp; Behavior Data</p>
+            <h2 class="service-detail-card__title">Google Analytics And Microsoft Clarity</h2>
+            <p class="service-detail-card__text">
+                If you accept analytics tracking, we use Google Analytics and Microsoft Clarity to understand visits, traffic sources, device trends, popular pages, and general user behavior patterns.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">3. Cookies &amp; Consent</p>
+            <h2 class="service-detail-card__title">How Consent Works</h2>
+            <p class="service-detail-card__text">
+                Analytics tools are loaded only after you explicitly accept them through our cookie banner. If you reject analytics, those optional tracking tools are not loaded.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">4. How We Use Data</p>
+            <h2 class="service-detail-card__title">Purpose Of Processing</h2>
+            <ul class="service-detail-list">
+                <li>Respond to contact inquiries</li>
+                <li>Improve website performance and content quality</li>
+                <li>Understand which pages and services attract the most interest</li>
+                <li>Monitor website usage trends for business decisions</li>
+            </ul>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">5. Data Sharing</p>
+            <h2 class="service-detail-card__title">Third-Party Services</h2>
+            <p class="service-detail-card__text">
+                If analytics is enabled by consent, visit data may be processed by Google Analytics and Microsoft Clarity according to their own platform terms and privacy practices.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">6. Your Choices</p>
+            <h2 class="service-detail-card__title">Control Over Tracking</h2>
+            <p class="service-detail-card__text">
+                You may accept or reject analytics tracking through the cookie banner. If you later want to change your choice, you can clear your browser storage or use the cookie preferences link when we make it available.
+            </p>
+        </article>
+    </section>
+
+    <section class="service-detail-content service-detail-content--dual">
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">7. Data Retention</p>
+            <h2 class="service-detail-card__title">How Long Information May Be Kept</h2>
+            <p class="service-detail-card__text">
+                Contact inquiries may be retained for operational follow-up, relationship management, and internal records. Analytics data retention depends on the configured settings of the enabled analytics tools.
+            </p>
+        </article>
+
+        <article class="service-detail-card">
+            <p class="service-detail-card__eyebrow">8. Contact</p>
+            <h2 class="service-detail-card__title">Questions About Privacy</h2>
+            <p class="service-detail-card__text">
+                If you have privacy-related questions, please contact us at info@datashieldsecconsulting.com.
+            </p>
+        </article>
+    </section>
+    
+    <section class="service-detail-cta">
+        <p class="service-detail-cta__eyebrow">Policy Notice</p>
+        <h2 class="service-detail-cta__title">Keep This Page Updated Before Publishing</h2>
+        <p class="service-detail-cta__text">
+            Review and update this policy with your legal, operational, and hosting details before going live, especially if you enable analytics, email notifications, or marketing campaigns.
+        </p>
+    </section>
+</main>
+
+<div th:replace="~{tracking-consent :: trackingConsent}"></div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

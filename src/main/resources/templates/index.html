@@ -219,6 +219,7 @@
                     Quality assurance and security testing methodologies for enterprise
                     applications and systems.
                 </p>
+                <a th:href="@{/expertise/software-testing}" class="expertise-card__link">Learn More <span aria-hidden="true">&rarr;</span></a>
             </article>
         </section>
     </div>
@@ -235,9 +236,33 @@
             <h1 class="about-hero__title">Why Choose Us</h1>
             <div class="about-hero__underline"></div>
             <p class="about-hero__text">
-                We combine deep technical expertise with strategic insight to deliver
-                cybersecurity outcomes that matter.
+                DataShieldSec is a specialized data security and compliance consulting firm,
+                established in <strong class="about-inline-emphasis">2026</strong> with a singular focus:
+                helping organizations protect,
+                govern, and maximize the value of their data in an increasingly complex
+                digital landscape.
             </p>
+        </section>
+
+        <section class="about-story">
+            <article class="about-story__card about-story__card--intro" style="max-width: 70rem; text-align: center; margin: 0 auto;">
+                <p class="about-story__text about-story__text--lead" style="max-width: 70rem; margin: 0 auto; text-align: center; color: rgba(201, 219, 228, 0.78);">
+                    In an era defined by rapid cloud adoption, evolving regulatory expectations,
+                    and sophisticated cyber threats, data security is no longer optional. It is
+                    foundational. DataShieldSec partners with organizations to build resilient,
+                    scalable, and future-ready security frameworks that align with business
+                    objectives.
+                </p>
+            </article>
+
+            <article class="about-story__card about-story__card--mission" style="max-width: 68rem; text-align: center; margin: 0 auto;">
+                <p class="about-story__eyebrow" style="text-align: center; color: rgba(201, 219, 228, 0.78); font-size: 1rem; font-weight: 900; letter-spacing: 0;">Our Mission</p>
+                <p class="about-story__text about-story__text--mission" style="max-width: 68rem; margin: 0.35rem auto 0; text-align: center; color: rgba(201, 219, 228, 0.78); font-weight: 800;">
+                    To enable enterprises to achieve comprehensive data protection, regulatory
+                    compliance, and operational resilience through strategic, technology-driven
+                    security solutions.
+                </p>
+            </article>
         </section>
 
         <section class="about-advantages">
@@ -281,20 +306,6 @@
                     we're your long-term security partner.
                 </p>
             </article>
-        </section>
-
-        <div class="about-divider"></div>
-
-        <section class="about-technologies">
-            <p class="about-technologies__label">Trusted Technologies</p>
-            <div class="about-technologies__list">
-                <span>Symantec DLP</span>
-                <span>Microsoft Purview</span>
-                <span>Netskope CASB</span>
-                <span>McAfee DLP</span>
-                <span>Forcepoint</span>
-                <span>Microsoft Defender</span>
-            </div>
         </section>
     </div>
 
@@ -344,7 +355,7 @@
                         </div>
                         <div>
                             <span>Phone</span>
-                            <strong>+1 (800) CYBER-SH Comming Soon</strong>
+                            <strong>+91-9213616086</strong>
                         </div>
                     </div>
 
@@ -447,6 +458,7 @@
                 <a href="#expertise" data-home-section="expertise">Expertise</a>
                 <a href="#about" data-home-section="about">About</a>
                 <a href="#contact" data-home-section="contact">Contact</a>
+                <a th:href="@{/privacy-policy}">Privacy Policy</a>
             </section>
 
             <section class="site-footer__contact">
@@ -462,6 +474,8 @@
         </div>
     </footer>
 </section>
+
+<div th:replace="~{tracking-consent :: trackingConsent}"></div>
 
 <script src="/js/script.js"></script>
 </body>

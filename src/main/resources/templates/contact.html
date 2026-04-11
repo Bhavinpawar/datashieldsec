@@ -50,7 +50,7 @@
                     </div>
                     <div>
                         <span>Phone</span>
-                        <strong>+1 (800) CYBER-SH Comming Soon</strong>
+                        <strong>+91-9213616086</strong>
                     </div>
                 </div>
 
@@ -153,6 +153,7 @@
             <a th:href="@{/expertise}">Expertise</a>
             <a th:href="@{/about}">About</a>
             <a th:href="@{/contact}">Contact</a>
+            <a th:href="@{/privacy-policy}">Privacy Policy</a>
         </section>
 
         <section class="site-footer__contact">
@@ -167,6 +168,8 @@
         <span>&copy; 2026 DataShieldSec Consulting. All rights reserved.</span>
     </div>
 </footer>
+
+<div th:replace="~{tracking-consent :: trackingConsent}"></div>
 
 <script src="/js/script.js"></script>
 </body>
